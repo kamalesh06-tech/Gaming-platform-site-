@@ -825,3 +825,68 @@ body.light-theme {
     transition: none;
   }
 }
+/* MOBILE SCROLL PERFORMANCE OPTIMIZATION */
+@media (max-width: 768px) {
+
+  html,
+  body {
+    background-attachment: scroll !important;
+  }
+
+  .navbar {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .explore-section .game-card,
+  .contact-section .contact-card,
+  .contact-section .feedback-card,
+  .form-card {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .explore-section .game-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+}
+/* BACK TO TOP — FIXED CIRCULAR BUTTON */
+button.back-to-top {
+  box-sizing: border-box !important;
+  width: 48px !important;
+  min-width: 48px !important;
+  max-width: 48px !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  max-height: 48px !important;
+  padding: 0 !important;
+  flex: 0 0 48px !important;
+  aspect-ratio: 1 / 1;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 50% !important;
+  line-height: 1 !important;
+  font-family: Arial, sans-serif !important;
+  font-size: 27px !important;
+  font-weight: 700 !important;
+  text-align: center !important;
+  overflow: hidden;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+@media (max-width: 768px) {
+  button.back-to-top {
+    width: 46px !important;
+    min-width: 46px !important;
+    max-width: 46px !important;
+    height: 46px !important;
+    min-height: 46px !important;
+    max-height: 46px !important;
+    flex-basis: 46px !important;
+    font-size: 25px !important;
+  }
+}

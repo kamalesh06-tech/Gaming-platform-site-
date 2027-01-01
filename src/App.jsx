@@ -1,4 +1,4 @@
-
+﻿
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { supabase } from "./lib/supabase";
 import { notify as dispatchNotification } from "./lib/notifications";
@@ -14,6 +14,7 @@ import IssueApp from "./components/IssueApp";
 import Contact from "./components/Contact";
 import Home from "./components/Home";
 import Teams from "./components/Teams";
+import UserManual from "./components/UserManual";
 
 import "./App.css";
 import "./components/SiteShell.css";
@@ -31,10 +32,7 @@ function BackToTopButton() {
     };
 
     handleScroll();
-
-    window.addEventListener("scroll", handleScroll, {
-      passive: true,
-    });
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
@@ -47,20 +45,14 @@ function BackToTopButton() {
     <button
       type="button"
       className="back-to-top"
-      onClick={() =>
-        window.scrollTo({
-          top: 0,
-          behavior: "smooth",
-        })
-      }
+      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       aria-label="Back to top"
       title="Back to top"
     >
-      ↑
+      {String.fromCharCode(8593)}
     </button>
   );
 }
-
 // ========================================
 // PROFILE PAGE
 // ========================================
@@ -70,6 +62,7 @@ function ProfilePage({
   onProfileUpdated,
   onClose,
   onRequestDelete,
+  onOpenManual,
 }) {
   const [gamerTag, setGamerTag] = useState(profile.gamer_tag || "");
   const [phone, setPhone] = useState(profile.phone_number || "");
@@ -98,7 +91,7 @@ function ProfilePage({
       parsedAge > 120
     ) {
       dispatchNotification(
-        "Check your phone number and age (13–120).",
+        "Check your phone number and age (13â€“120).",
         "error"
       );
       return;
@@ -148,8 +141,8 @@ function ProfilePage({
         error?.code === "23505"
           ? "That Gamer ID is already taken."
           : error?.code === "42501"
-          ? "We couldn’t update your profile. Please contact support."
-          : "We couldn’t save your changes. Please try again.";
+          ? "We couldnâ€™t update your profile. Please contact support."
+          : "We couldnâ€™t save your changes. Please try again.";
 
       dispatchNotification(message, "error");
     } finally {
@@ -165,7 +158,7 @@ function ProfilePage({
         onClick={() => onClose()}
         aria-label="Back to home"
       >
-        <span aria-hidden="true">←</span> CLOSE PROFILE
+        <span aria-hidden="true">â†</span> CLOSE PROFILE
       </button>
 
       <div className="page-heading">
@@ -231,6 +224,14 @@ function ProfilePage({
             REQUEST ACCOUNT DELETION
           </button>
         </div>
+
+        <button
+          type="button"
+          className="manual-profile-link"
+          onClick={onOpenManual}
+        >
+          READ USER MANUAL & GUIDELINES →
+        </button>
       </form>
     </main>
   );
@@ -431,7 +432,7 @@ function App() {
         );
 
         return showToast(
-          "We couldn’t submit your request. Please try again.",
+          "We couldnâ€™t submit your request. Please try again.",
           "error"
         );
       }
@@ -447,7 +448,7 @@ function App() {
       );
 
       showToast(
-        "We couldn’t submit your request. Please try again.",
+        "We couldnâ€™t submit your request. Please try again.",
         "error"
       );
     }
@@ -457,7 +458,7 @@ function App() {
   function renderPage() {
     if (!profile) return null;
 
-    if (profile.role === "admin" && page !== "profile") {
+    if (profile.role === "admin" && page !== "profile" && page !== "manual") {
       return <AdminDashboard onLogout={handleLogout} />;
     }
 
@@ -515,8 +516,12 @@ function App() {
             onProfileUpdated={handleProfileUpdated}
             onClose={handleProfileClose}
             onRequestDelete={requestDelete}
+            onOpenManual={() => setPage("manual")}
           />
         );
+
+      case "manual":
+        return <UserManual onBack={() => setPage("profile")} />;
 
       default:
         return (
@@ -556,7 +561,7 @@ function App() {
           >
             <span>
               {toast.type === "success"
-                ? "✓"
+                ? "âœ“"
                 : toast.type === "error"
                 ? "!"
                 : "i"}
@@ -593,7 +598,7 @@ function App() {
         >
           <span>
             {toast.type === "success"
-              ? "✓"
+              ? "âœ“"
               : toast.type === "error"
               ? "!"
               : "i"}
@@ -604,7 +609,7 @@ function App() {
 
       <footer className="site-footer">
         <span>
-          © {new Date().getFullYear()} PORKALAM GAMING PLATFORM
+          &#169; {new Date().getFullYear()} PORKALAM GAMING PLATFORM
         </span>
 
         <span>
@@ -616,7 +621,7 @@ function App() {
           target="_blank"
           rel="noreferrer"
         >
-          GITHUB ↗
+          GITHUB â†—
         </a>
       </footer>
     </div>
@@ -624,3 +629,9 @@ function App() {
 }
 
 export default App;
+
+
+
+
+
+

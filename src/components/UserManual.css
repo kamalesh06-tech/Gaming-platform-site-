@@ -1,0 +1,151 @@
+.manual-page {
+  min-height: 100vh;
+  color: #f5f6fa;
+  background:
+    linear-gradient(115deg, rgba(3, 8, 17, .94), rgba(5, 12, 24, .92)),
+    url("https://wallpapers.com/images/hd/2560-x-1080-marvel-luuk699edpyc1wt9.jpg")
+    center / cover fixed;
+  padding-bottom: 40px;
+}
+
+.manual-header {
+  min-height: 68px;
+  padding: 12px clamp(18px, 5vw, 72px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(4, 10, 19, .96);
+  border-bottom: 1px solid #e5b84b55;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.manual-header > span {
+  color: #fff;
+}
+
+.manual-dot,
+.manual-kicker,
+.manual-number {
+  color: #e5b84b;
+}
+
+.manual-back {
+  border: 1px solid #e5b84b77;
+  background: transparent;
+  color: #f4cf70;
+  padding: 10px 16px;
+  border-radius: 7px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.manual-back:hover {
+  background: #e5b84b18;
+}
+
+.manual-hero {
+  width: min(1000px, calc(100% - 36px));
+  margin: auto;
+  padding: 65px 0 40px;
+  text-align: center;
+}
+
+.manual-kicker {
+  font-size: .7rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.manual-hero h1 {
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  line-height: 1.1;
+  margin: 18px 0;
+  font-weight: 1000;
+}
+
+.manual-hero h1 span {
+  color: #e5b84b;
+}
+
+.manual-hero p {
+  max-width: 700px;
+  margin: auto;
+  color: #b9c3d2;
+  line-height: 1.8;
+  font-size: 1rem;
+}
+
+.manual-sections {
+  width: min(1000px, calc(100% - 36px));
+  margin: auto;
+  display: grid;
+  gap: 16px;
+}
+
+.manual-card {
+  display: grid;
+  grid-template-columns: 55px 1fr;
+  gap: 18px;
+  padding: 25px;
+  background: rgba(12, 22, 37, .9);
+  border: 1px solid #e5b84b40;
+  border-radius: 12px;
+}
+
+.manual-number {
+  font-size: 1.3rem;
+  font-weight: 1000;
+}
+
+.manual-card h2 {
+  color: #f4cf70;
+  font-size: 1.15rem;
+  margin: 0 0 14px;
+}
+
+.manual-card ul {
+  margin: 0;
+  padding-left: 20px;
+  color: #c5cedb;
+  line-height: 1.9;
+}
+
+.manual-footer {
+  text-align: center;
+  padding: 40px 18px 10px;
+  color: #8e9bad;
+  font-size: .7rem;
+  letter-spacing: 1px;
+}
+
+.manual-footer p {
+  color: #e5b84b;
+  font-weight: 900;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 768px) {
+  .manual-page {
+    background-attachment: scroll;
+  }
+
+  .manual-hero {
+    padding: 42px 0 28px;
+  }
+
+  .manual-card {
+    grid-template-columns: 35px 1fr;
+    gap: 10px;
+    padding: 18px 14px;
+  }
+
+  .manual-card h2 {
+    font-size: 1rem;
+  }
+
+  .manual-card ul {
+    font-size: .88rem;
+    line-height: 1.8;
+  }
+}
