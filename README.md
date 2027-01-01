@@ -1,85 +1,33 @@
-# 🎮 PORKALAM — Gaming Community Platform
+# 🎮 PORKALAM – Gaming Community Platform
 
-<p align="center">
-  <strong>One Platform. Every Gamer. Endless Possibilities.</strong>
-</p>
+PORKALAM is a full-stack gaming community platform designed to connect players, manage teams, organize scrims, and bring competitive gaming communities together. It provides dedicated experiences for players and administrators through a responsive interface and Supabase-powered backend.
 
-<p align="center">
-  A full-stack gaming community platform built to connect players, manage teams, organize scrims, and bring competitive gaming communities together.
-</p>
+## 🌐 Live Demo
 
-<p align="center">
-  <a href="https://gaming-platform-site.vercel.app/"><img src="https://img.shields.io/badge/Live%20Demo-Visit%20PORKALAM-00C853?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Demo"></a>
-  <a href="https://github.com/kamalesh06-tech/Gaming-platform-site-"><img src="https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github" alt="GitHub"></a>
-</p>
+[**Visit PORKALAM – Live on Vercel**](https://gaming-platform-site.vercel.app/)
 
-<p align="center">
-  <img src="https://img.shields.io/badge/React-18-61DAFB?style=flat&logo=react&logoColor=black">
-  <img src="https://img.shields.io/badge/Vite-6-646CFF?style=flat&logo=vite&logoColor=white">
-  <img src="https://img.shields.io/badge/Supabase-Backend-3FCF8E?style=flat&logo=supabase&logoColor=white">
-  <img src="https://img.shields.io/badge/PostgreSQL-Database-4169E1?style=flat&logo=postgresql&logoColor=white">
-  <img src="https://img.shields.io/badge/License-MIT-yellow.svg?style=flat">
-</p>
+## ✨ Key Features
 
----
+- 🔐 **Authentication** – User registration, login, and account access.
+- 👤 **Player Profiles** – Gamer Tag-based access and player information.
+- 🛡️ **Teams & Squads** – Create teams, join using invitation codes, and manage members.
+- ⚔️ **Arena & Scrims** – Explore events, publish challenges, and manage scrim requests.
+- 🎯 **Match Management** – Accept challenges and manage match room information.
+- 🛠️ **Admin Dashboard** – Dedicated administration for players, teams, and arena activities.
+- 🔔 **Notifications** – Application notifications and updates.
+- 🎨 **Theme Support** – Theme customization and responsive interface.
+- 📖 **User Manual** – Platform guidance and instructions.
+- 📱 **Responsive UI** – Designed for desktop, tablet, and mobile screens.
 
-## 🌟 About the Project
-
-**PORKALAM** is a full-stack gaming community and competitive gaming management platform designed to make gaming communities more connected and organized.
-
-Instead of being just a collection of static pages, PORKALAM combines a React-based frontend with Supabase backend services, authentication, PostgreSQL database management, Row Level Security, and server-side Edge Functions.
-
-The platform provides separate experiences for players and administrators, supporting team collaboration, competitive challenges, player management, and community interaction.
-
-## ✨ Features
-
-### 👤 Player Management
-- User registration and authentication.
-- Gamer Tag-based account access.
-- Player profiles and account information.
-- Role-based user access.
-- Account deletion request workflow.
-
-### 🛡️ Teams & Squads
-- Create and manage gaming teams.
-- Join teams using invitation codes.
-- Public and invite-only team visibility.
-- Team leader and member roles.
-- Team member management.
-
-### ⚔️ Arena & Scrims
-- Explore gaming events.
-- Create and publish scrim challenges.
-- Discover and accept challenges from other teams.
-- Edit and remove eligible scrim requests.
-- Manage match room information.
-- Refresh community listings with updated data.
-
-### 🛠️ Administration
-- Dedicated admin dashboard.
-- Arena and team administration.
-- Player and account management.
-- Protected administrative operations.
-
-### 🎯 More Platform Features
-- Gaming discovery section.
-- Issue reporting interface.
-- Contact section.
-- User manual and platform guidelines.
-- Notifications and theme support.
-- Responsive user interface.
-
----
-
-## 💻 Tech Stack
+## 🛠️ Tech Stack
 
 | Category | Technology |
 |---|---|
 | Frontend | React 18, JavaScript, JSX |
 | Build Tool | Vite 6 |
 | Styling | CSS3 |
-| Backend Services | Supabase |
-| Database | PostgreSQL |
+| Backend & Database | Supabase |
+| Database Engine | PostgreSQL |
 | Authentication | Supabase Auth |
 | Database Security | Row Level Security (RLS) |
 | Server-side Logic | Supabase Edge Functions, TypeScript |
@@ -89,83 +37,22 @@ The platform provides separate experiences for players and administrators, suppo
 | Version Control | Git & GitHub |
 | CI | GitHub Actions |
 
----
-
-## 🏗️ Application Architecture
-
-PORKALAM uses a frontend-to-backend architecture where the React application communicates with Supabase services.
-
-```mermaid
-flowchart TD
-    A[Player / Admin] --> B[React Frontend - Vite]
-    B --> C[Application Components]
-    B --> D[Authentication Context]
-    B --> E[Supabase Client]
-
-    E --> F[Supabase Auth]
-    E --> G[PostgreSQL Database]
-
-    G --> H[Row Level Security]
-    E --> I[Supabase Edge Functions]
-
-    I --> J[Server-side Operations]
-    H --> G
-```
-
-**How it works:**
-- **Frontend:** Handles the interface, navigation, and user interactions.
-- **Authentication:** Manages account access and user sessions.
-- **Database:** Stores player profiles, teams, events, and scrim information.
-- **Security:** Uses database policies and role-based access.
-- **Edge Functions:** Handle selected server-side workflows.
-
----
-
-## 📁 Project Structure
+## 📂 Project Structure
 
 ```text
 Gaming-platform-site/
-│
 ├── .github/
-│   └── workflows/
-│
-├── public/
-│   ├── favicon.svg
-│   └── icons.svg
-│
+│   └── workflows/              # GitHub Actions workflows
+├── public/                     # Public assets and icons
 ├── src/
-│   ├── components/
-│   │   ├── AdminDashboard.jsx
-│   │   ├── AdminArena.jsx
-│   │   ├── AdminTeams.jsx
-│   │   ├── Arena.jsx
-│   │   ├── Dashboard.jsx
-│   │   ├── Explore.jsx
-│   │   ├── Teams.jsx
-│   │   ├── Login.jsx
-│   │   ├── Signup.jsx
-│   │   └── ...
-│   │
-│   ├── context/
-│   │   ├── AuthContext.jsx
-│   │   └── ThemeContext.jsx
-│   │
-│   ├── lib/
-│   │   ├── notifications.js
-│   │   └── supabase.js
-│   │
-│   ├── App.jsx
-│   ├── App.css
-│   └── main.jsx
-│
+│   ├── components/             # Application UI components
+│   ├── context/                # Authentication and theme contexts
+│   ├── lib/                    # Supabase and notification utilities
+│   ├── App.jsx                 # Main application
+│   ├── App.css                 # Application styles
+│   └── main.jsx                # Entry point
 ├── supabase/
-│   ├── functions/
-│   │   ├── admin-delete-account/
-│   │   ├── admin-remove-deletion-request/
-│   │   └── gamer-tag-login/
-│   │
-│   └── SQL scripts and database policies
-│
+│   └── functions/              # Supabase Edge Functions
 ├── package.json
 ├── package-lock.json
 ├── index.html
@@ -173,39 +60,22 @@ Gaming-platform-site/
 └── README.md
 ```
 
-The repository also retains legacy static HTML, CSS, and JavaScript files from earlier development.
+The repository also contains legacy HTML, CSS, and JavaScript files from earlier development.
 
----
+## 🗄️ Backend & Database
 
-## 🗄️ Database & Backend
+PORKALAM uses **Supabase** for its backend infrastructure:
 
-PORKALAM uses **Supabase and PostgreSQL** as its backend infrastructure.
-
-The database supports:
-
-- Player profiles and account information.
-- Team records and team memberships.
-- Arena events and scrim requests.
-- Match room information.
+- PostgreSQL database for application data.
+- Supabase Authentication for user accounts.
+- Player profiles and team management.
+- Team membership and invitation workflows.
+- Arena events and scrim request management.
 - Database functions and controlled operations.
-- Row Level Security policies.
-- Administrative workflows.
+- Row Level Security (RLS) policies.
+- Supabase Edge Functions for selected server-side workflows.
 
-Selected backend operations are handled through Supabase Edge Functions.
-
-### 🔐 Security
-
-- Supabase authentication.
-- PostgreSQL Row Level Security.
-- Role-based administrative access.
-- Protected server-side operations.
-- Environment-based application configuration.
-
----
-
-## 🚀 Getting Started
-
-Follow these steps to run PORKALAM locally.
+## 🚀 Installation & Setup
 
 ### Prerequisites
 
@@ -217,17 +87,21 @@ Follow these steps to run PORKALAM locally.
 
 ```bash
 git clone https://github.com/kamalesh06-tech/Gaming-platform-site-.git
+```
 
+### 2. Navigate to the Project Directory
+
+```bash
 cd Gaming-platform-site-
 ```
 
-### 2. Install Dependencies
+### 3. Install Dependencies
 
 ```bash
 npm install
 ```
 
-### 3. Configure Environment Variables
+### 4. Configure Environment Variables
 
 Create a `.env.local` file in the project root:
 
@@ -238,75 +112,72 @@ VITE_SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key
 
 Use your own Supabase project credentials.
 
-**Important:** Never expose service-role keys, private credentials, or secrets in frontend environment variables.
+### 5. Configure Supabase
 
-### 4. Configure Supabase
-
-- Set up the database using the SQL scripts in `supabase/`.
-- Configure authentication.
+- Set up the database using the SQL scripts in the `supabase/` directory.
+- Configure Supabase Authentication.
 - Apply the required database policies.
 - Deploy and configure the required Edge Functions.
 
-### 5. Start the Development Server
+### 6. Start the Development Server
 
 ```bash
 npm run dev
 ```
 
-### 6. Build for Production
+### 7. Create a Production Build
 
 ```bash
 npm run build
 ```
 
-### 7. Preview Production Build
+### 8. Preview the Production Build
 
 ```bash
 npm run preview
 ```
 
----
-
 ## ☁️ Deployment
 
-PORKALAM is deployed using **Vercel** and connected to its GitHub repository.
+PORKALAM is deployed on **Vercel** and connected to its GitHub repository.
 
-<p align="center">
-  <a href="https://gaming-platform-site.vercel.app/">
-    <strong>🌐 Visit the Live Application</strong>
-  </a>
-</p>
+- **Live Application:** https://gaming-platform-site.vercel.app/
+- **Deployment Platform:** Vercel
+- **Source Repository:** https://github.com/kamalesh06-tech/Gaming-platform-site-
+- **Build Command:** `npm run build`
+- **Output Directory:** `dist`
 
-The application uses Vite's production build output (`dist`) for deployment.
+When changes are pushed to the connected GitHub branch, Vercel can automatically create a new deployment.
+
+## 🔒 Security
+
+- Supabase Authentication.
+- PostgreSQL Row Level Security (RLS).
+- Role-based administrative access.
+- Protected server-side operations.
+- Environment-based application configuration.
+- Private credentials kept out of source control.
+
+Never commit `.env.local`, service-role keys, or other private credentials.
+
+## 🎯 Project Objective
+
+- Build a connected gaming community.
+- Make team creation and collaboration easier.
+- Simplify competitive scrim organization.
+- Provide players with a shared gaming platform.
+- Support organized community and administrative management.
+
+## 👨‍💻 Developer
+
+**Kamalesh N**
+
+- [GitHub Profile](https://github.com/kamalesh06-tech)
+- [Project Repository](https://github.com/kamalesh06-tech/Gaming-platform-site-)
+- [Live Application](https://gaming-platform-site.vercel.app/)
 
 ---
 
-## 🤝 Contributing
+*Built with React, Supabase, PostgreSQL, and a passion for gaming.*
 
-Contributions, suggestions, and improvements are welcome!
-
-1. Fork this repository.
-2. Create a new feature branch.
-3. Make your changes.
-4. Test your implementation.
-5. Submit a pull request.
-
-Please do not commit environment files, credentials, or private keys.
-
----
-
-## 📜 License
-
-This project is licensed under the **MIT License**.
-
-See the [LICENSE](LICENSE) file for more information.
-
----
-
-<p align="center">
-  <strong>Built with React, Supabase, PostgreSQL, and a passion for gaming. ❤️</strong>
-</p>
-
-<p align="center">
-  🎮 <strong>PORKALAM — Bringing Gaming Communities Together.</strong>
-</p>
+**🎮 PORKALAM — Bringing Gaming Communities Together.**
