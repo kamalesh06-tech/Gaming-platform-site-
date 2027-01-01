@@ -1,0 +1,55 @@
+.arena-page{padding-top:58px!important}.arena-heading{max-width:850px;margin:0 auto 52px;text-align:center}.arena-heading h1{font-size:clamp(2.7rem,6vw,5rem);letter-spacing:-.065em;margin:16px 0}.arena-heading h1 em{font-style:normal;color:#ff633d}.arena-heading>p{max-width:720px;margin:0 auto;color:var(--theme-text-muted);line-height:1.8}.arena-tags{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:24px}.arena-tags span,.arena-count{font-size:.6rem;letter-spacing:1px;font-weight:900;color:var(--theme-text-muted);border:1px solid var(--theme-border);border-radius:30px;padding:8px 11px}.arena-section{margin:38px 0 55px}.arena-section-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:18px}.arena-kicker,.arena-card-label{font-size:.62rem;letter-spacing:1.5px;font-weight:950;color:#ff633d}.arena-section-head h2{font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:-.04em;margin-top:7px}.arena-event-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.arena-card{min-width:0;padding:21px;border:1px solid var(--theme-border);border-radius:14px;background:var(--theme-card-bg)}.arena-card h3{font-size:1.05rem;margin:12px 0 8px;color:var(--theme-text)}.arena-card p,.arena-card small{display:block;color:var(--theme-text-muted);font-size:.76rem;line-height:1.65;overflow-wrap:anywhere}.arena-card a{display:inline-block;margin-top:16px;color:#ff633d;font-size:.72rem;font-weight:900;text-decoration:none}.arena-empty{padding:30px;border:1px dashed var(--theme-border);border-radius:13px;text-align:center;color:var(--theme-text-muted);font-size:.8rem;line-height:1.7}.arena-empty b{color:var(--theme-text);font-size:.95rem}.arena-empty p{max-width:520px;margin:6px auto 0}.arena-scrim-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:15px;align-items:start}.arena-form{display:grid;gap:13px}.arena-form>p{color:var(--theme-text-muted);font-size:.75rem;line-height:1.6}.arena-form label{display:grid;gap:7px;color:var(--theme-text-muted);font-size:.68rem;font-weight:850}.arena-form input,.arena-form select,.arena-form textarea{width:100%;min-width:0;border:1px solid var(--theme-border);border-radius:8px;padding:11px;background:var(--theme-input-bg);color:var(--theme-input-text);font:inherit;font-size:.8rem}.arena-form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.arena-submit{border:0;border-radius:8px;padding:13px;background:#ff633d;color:#17100e;font-size:.7rem;font-weight:950;cursor:pointer}.arena-submit:disabled{opacity:.6;cursor:wait}.arena-feedback{font-size:.74rem;line-height:1.5;color:var(--theme-text);padding:9px;border:1px solid #ff633d66;border-radius:7px}.arena-feedback.error{border-color:#df625b;color:#e77a72}.arena-scrim-list{display:grid;gap:11px}.arena-scrim-card h3{margin:12px 0 7px}.arena-scrim-top{display:flex;gap:7px;flex-wrap:wrap}.arena-scrim-top span{padding:6px 9px;border-radius:20px;background:#ff633d17;color:#ff633d;font-size:.62rem;font-weight:900}.arena-footnote{text-align:center;color:var(--theme-text-muted);font-size:.68rem;line-height:1.6;padding:15px 0 35px}@media(max-width:800px){.arena-event-grid{grid-template-columns:1fr 1fr}.arena-scrim-layout{grid-template-columns:1fr}}@media(max-width:560px){.arena-page{padding-top:35px!important;width:calc(100% - 28px)!important}.arena-section-head{align-items:flex-start;flex-direction:column}.arena-event-grid{grid-template-columns:1fr}.arena-form-row{grid-template-columns:1fr}}
+
+
+/* Keep the native browser date/time picker visible and easy to use. */
+.arena-form input[type="datetime-local"]{appearance:auto;-webkit-appearance:auto;min-height:46px;cursor:pointer;color-scheme:light}
+.arena-form input[type="datetime-local"]::-webkit-calendar-picker-indicator{display:block;opacity:1;cursor:pointer;filter:none;padding:4px}
+.arena-inline-note{padding:12px;border:1px dashed var(--theme-border);border-radius:8px;color:var(--theme-text-muted);font-size:.75rem;line-height:1.6}
+.arena-accept-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:10px;margin-top:16px}
+.arena-accept-row label{display:grid;gap:7px;color:var(--theme-text-muted);font-size:.68rem;font-weight:850}
+.arena-accept-row select{width:100%;min-height:42px;padding:9px;border:1px solid var(--theme-border);border-radius:8px;background:var(--theme-input-bg);color:var(--theme-input-text);font:inherit}
+.arena-accept-row .arena-submit{min-height:42px;padding:10px}
+.arena-status-open,.arena-status-accepted{padding:6px 9px;border-radius:20px;font-size:.6rem;font-weight:950}
+.arena-status-open{background:#e5b84b20;color:#d6a12f}.arena-status-accepted{background:#2eae7020;color:#38b77a}
+.arena-confirmed{display:grid;gap:5px;margin-top:15px;padding:12px;border:1px solid #38b77a66;border-radius:8px;background:#38b77a0d}
+.arena-confirmed b{color:#38b77a;font-size:.68rem;letter-spacing:1px}.arena-confirmed span,.arena-confirmed small{color:var(--theme-text-muted);font-size:.75rem}
+@media(max-width:560px){.arena-accept-row{grid-template-columns:1fr}}
+
+
+/* In-page scrim date picker: independent of browser datetime-local popups. */
+.arena-date-time-field{position:relative;display:grid;gap:7px}
+.arena-date-time-field>label,.arena-form>label{color:var(--theme-text-muted);font-size:.68rem;font-weight:850}
+.arena-date-trigger,.arena-time-input{width:100%;min-height:46px;padding:11px 13px;border:1px solid var(--theme-border);border-radius:8px;background:var(--theme-input-bg);color:var(--theme-input-text);font:inherit;font-size:.82rem;text-align:left;cursor:pointer}
+.arena-date-trigger{display:flex;align-items:center;gap:10px}
+.arena-date-trigger>span:first-child{font-size:1.05rem;color:#ff633d}
+.arena-date-chevron{margin-left:auto;color:var(--theme-text-muted);font-size:.65rem}
+.arena-calendar{position:relative;z-index:20;width:100%;padding:13px;border:1px solid var(--theme-border);border-radius:12px;background:var(--theme-panel-bg);box-shadow:0 14px 36px rgba(0,0,0,.28)}
+.arena-calendar-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.arena-calendar-head strong{color:var(--theme-text);font-size:.86rem}
+.arena-calendar-head button{width:32px;height:32px;border:1px solid var(--theme-border);border-radius:7px;background:var(--theme-input-bg);color:var(--theme-text);font-size:1.3rem;cursor:pointer}
+.arena-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.arena-calendar-weekdays{margin-bottom:5px}
+.arena-calendar-weekdays span{text-align:center;color:var(--theme-text-muted);font-size:.62rem;font-weight:800;padding:5px 0}
+.arena-calendar-day{min-width:0;aspect-ratio:1;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--theme-text);font-size:.75rem;cursor:pointer}
+.arena-calendar-day:hover:not(:disabled){border-color:#ff633d;background:#ff633d18}
+.arena-calendar-day.today{border-color:#ff633d}
+.arena-calendar-day.selected{background:#ff633d;color:#17100e;font-weight:900}
+.arena-calendar-day:disabled{opacity:.28;cursor:not-allowed}
+.arena-time-input{cursor:pointer;color-scheme:dark}
+body.light-theme .arena-time-input{color-scheme:light}
+\n
+/* Private shared room lobby for accepted scrims */
+.arena-room-panel{display:grid;gap:13px;margin-top:15px;padding:15px;border:1px solid #38b77a55;border-radius:11px;background:var(--theme-panel-bg)}
+.arena-room-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.arena-room-heading>div{display:grid;gap:4px}.arena-room-heading b,.arena-room-form>b{font-size:.7rem;letter-spacing:1px;color:#38b77a}.arena-room-heading small{font-size:.68rem;color:var(--theme-text-muted)}.arena-room-heading>span{font-size:.57rem;font-weight:950;letter-spacing:.8px;color:#38b77a}
+.arena-room-shared{display:grid;gap:8px}.arena-room-shared p{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0;padding:9px;border:1px solid var(--theme-border);border-radius:7px}.arena-room-shared p>span{min-width:100px;color:var(--theme-text-muted);font-size:.6rem;font-weight:900}.arena-room-shared p strong,.arena-room-shared p b{font-size:.78rem;color:var(--theme-text);overflow-wrap:anywhere}.arena-room-shared p button,.arena-room-copy-all{margin-left:auto;padding:7px 9px;border:1px solid #38b77a66;border-radius:6px;background:#38b77a12;color:#38b77a;font-size:.58rem;font-weight:950;cursor:pointer}.arena-room-copy-all{margin:0;justify-self:start}
+.arena-room-form{display:grid;gap:10px;padding-top:12px;border-top:1px solid var(--theme-border)}.arena-room-form label{display:grid;gap:6px;color:var(--theme-text-muted);font-size:.65rem;font-weight:850}.arena-room-form input,.arena-room-form select{width:100%;min-width:0;padding:10px;border:1px solid var(--theme-border);border-radius:7px;background:var(--theme-input-bg);color:var(--theme-input-text);font:inherit;font-size:.78rem}.arena-room-fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media(max-width:560px){.arena-room-fields{grid-template-columns:1fr}.arena-room-shared p>span{min-width:88px}}
+
+/* Owner controls for editable open scrim challenges */
+.arena-owner-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:13px;padding-top:11px;border-top:1px solid var(--theme-border)}
+.arena-owner-actions>span{margin-right:auto;color:var(--theme-text-muted);font-size:.6rem;font-weight:950;letter-spacing:1px}
+.arena-owner-actions button,.arena-cancel-edit{padding:8px 12px;border:1px solid var(--theme-border);border-radius:7px;background:var(--theme-input-bg);color:var(--theme-text);font-size:.62rem;font-weight:950;cursor:pointer}
+.arena-owner-actions button.danger{border-color:#df625b66;color:#e77a72}
+.arena-owner-actions button:disabled,.arena-cancel-edit:disabled{opacity:.55;cursor:wait}
+.arena-cancel-edit{width:100%;border-color:#df625b66;color:#e77a72}

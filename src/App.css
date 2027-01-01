@@ -1,0 +1,763 @@
+/* ==========================================================================
+   1. GLOBAL THEME SYSTEM VARIABLES & DESIGN TOKENS
+   ========================================================================== */
+:root {
+  --color-primary: #ff5722;
+  --color-primary-hover: #cc441b;
+  --color-accent-blue: #4da6ff;
+  --color-dark-accent: #1f2833;
+  --color-youtube: #ff0000;
+  --color-youtube-hover: #cc0000;
+  
+  /* 🌌 Dark Theme Custom Variables (Default) */
+  --theme-bg-image: url('https://wallpapers.com/images/hd/2560-x-1080-marvel-luuk699edpyc1wt9.jpg');
+  --theme-bg-overlay: rgba(0, 0, 0, 0.82);
+  --theme-text: #ffffff;
+  --theme-text-muted: #c5c6c7;
+  --theme-border: #1f2833;
+  --theme-panel-bg: rgba(15, 15, 15, 0.9);
+  --theme-card-bg: rgba(30, 30, 30, 0.45);
+  
+  /* Dynamic Inner Elements */
+  --theme-input-bg: rgba(30, 30, 30, 0.9);
+  --theme-input-text: #ffffff;
+  --theme-card-shadow: rgba(0, 0, 0, 0.5);
+}
+
+/* ☀️ Light Theme Override Variables */
+body.light-theme {
+  /* Dynamic Background Image Swap */
+  --theme-bg-image: url('https://wallpapercave.com/wp/wp6658282.jpg') !important;
+  --theme-bg-overlay: rgba(255, 255, 255, 0.85) !important; /* Semi-transparent light mask for perfect readability */
+  --theme-text: #121212 !important; /* Forces dark text for clear visibility */
+  --theme-text-muted: #444444 !important;
+  --theme-border: #d0d0d0 !important;
+  --theme-panel-bg: rgba(255, 255, 255, 0.95) !important;
+  --theme-card-bg: rgba(255, 255, 255, 0.85) !important; /* Translucent light cards */
+  
+  /* Dynamic Inner Elements */
+  --theme-input-bg: rgba(240, 240, 240, 0.95) !important;
+  --theme-input-text: #121212 !important;
+  --theme-card-shadow: rgba(0, 0, 0, 0.15) !important;
+}
+
+/* ==========================================================================
+   2. GLOBAL HTML / BODY RESET & BASE STYLES
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--theme-text) !important;
+  scroll-behavior: smooth;
+  
+  /* 💡 Keeps background image persistent across all themes with dynamic transitions */
+  background: linear-gradient(var(--theme-bg-overlay), var(--theme-bg-overlay)), 
+              var(--theme-bg-image) no-repeat center center/cover !important;
+  background-attachment: fixed !important;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+body {
+  position: relative;
+}
+
+/* ==========================================================================
+   3. NAVIGATION BAR (Perfect Compact Alignment - Photo 4 Matches)
+   ========================================================================== */
+.navbar {
+  width: 100%;
+  background: var(--theme-panel-bg) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--theme-border) !important;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  height: 70px;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.nav-container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+}
+
+.logo {
+  font-size: 1.45rem !important;
+  font-weight: 800;
+  color: var(--color-primary) !important;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: transform 0.2s ease;
+}
+
+.logo:hover {
+  transform: scale(1.02);
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.8rem;
+  align-items: center;
+}
+
+.nav-links a {
+  color: var(--theme-text) !important;
+  text-decoration: none;
+  font-size: 0.9rem !important;
+  font-weight: 600 !important;
+  transition: color 0.2s ease;
+  cursor: pointer;
+}
+
+.nav-links a:hover {
+  color: var(--color-primary) !important;
+}
+
+.nav-auth {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Interactive Compact Action Controls */
+.btn-login, .btn-signup {
+  padding: 0.45rem 1.25rem !important;
+  border-radius: 4px !important;
+  font-weight: 700 !important;
+  cursor: pointer;
+  font-size: 0.85rem !important;
+  transition: all 0.2s ease;
+  letter-spacing: 0.5px;
+}
+
+.btn-login {
+  background: transparent !important;
+  color: var(--theme-text) !important;
+  border: 1px solid var(--theme-text) !important;
+}
+
+.btn-login:hover {
+  border-color: var(--color-primary) !important;
+  color: var(--color-primary) !important;
+}
+
+.btn-signup {
+  background: var(--color-primary) !important;
+  color: #ffffff !important;
+  border: none !important;
+}
+
+.btn-signup:hover {
+  background: var(--color-primary-hover) !important;
+}
+
+.theme-switch-btn {
+  background: transparent;
+  border: 1px solid var(--theme-border) !important;
+  color: var(--theme-text-muted) !important;
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.theme-switch-btn:hover {
+  border-color: var(--color-primary) !important;
+  color: var(--color-primary) !important;
+}
+
+/* ==========================================================================
+   4. HERO SECTION
+   ========================================================================== */
+.hero-section {
+  min-height: 100vh;
+  padding-top: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.hero-container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.subtitle {
+  color: var(--color-accent-blue) !important;
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+.main-title {
+  font-size: 4rem;
+  font-weight: 900;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--theme-text) !important;
+  margin-bottom: 1.5rem;
+}
+
+.highlight {
+  color: var(--color-primary) !important;
+}
+
+/* ==========================================================================
+   5. ABOUT SECTION
+   ========================================================================== */
+.about-section {
+  padding: 6rem 0;
+  background: transparent !important;
+  position: relative;
+  z-index: 2;
+}
+
+.about-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  text-align: center;
+}
+
+.about-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  color: var(--theme-text) !important;
+}
+
+.about-text {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--theme-text-muted) !important;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   6. DYNAMIC EXPLORE TOURNAMENT GAMES SECTION
+   ========================================================================== */
+.explore-section, #explore {
+  padding: 6rem 0;
+  background: transparent !important; 
+  position: relative;
+}
+
+.section-title {
+  font-size: 2.8rem;
+  font-weight: 900;
+  text-align: center;
+  text-transform: uppercase;
+  margin-bottom: 3rem;
+  color: var(--theme-text) !important;
+  transition: color 0.3s ease;
+}
+
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2.5rem;
+  max-width: 1400px;
+  margin: 2rem auto 0 auto;
+  padding: 0 2rem;
+}
+
+.explore-section .game-card {
+  background: var(--theme-card-bg) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 12px;
+  border: 1px solid var(--theme-border) !important;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+}
+
+.explore-section .game-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 24px var(--theme-card-shadow);
+}
+
+.explore-section .game-card-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-bottom: 1px solid var(--theme-border) !important;
+}
+
+.explore-section .game-card-body {
+  padding: 1.5rem;
+}
+
+.explore-section h2,
+.explore-section h3,
+.explore-section .game-card-title {
+  color: var(--theme-text) !important;
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  transition: color 0.3s ease;
+}
+
+.explore-section .game-card-text {
+  color: var(--theme-text-muted) !important; 
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 1.5rem;
+  transition: color 0.3s ease;
+}
+
+.btn-link-youtube {
+  display: inline-block;
+  background: var(--color-youtube);
+  color: #ffffff;
+  text-decoration: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 0.9rem;
+  transition: background 0.3s;
+}
+
+.btn-link-youtube:hover {
+  background: var(--color-youtube-hover);
+}
+
+/* ==========================================================================
+   7. CONNECT & FEEDBACK / CONTACT SECTION
+   ========================================================================== */
+.contact-section, #contact {
+  padding: 6rem 0;
+  background: transparent !important;
+  position: relative;
+}
+
+.contact-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.contact-section .contact-card,
+.contact-section .feedback-card {
+  background: var(--theme-card-bg) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--theme-border) !important;
+  border-radius: 12px;
+  padding: 2.5rem;
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-section .contact-card:hover,
+.contact-section .feedback-card:hover {
+  box-shadow: 0 8px 24px var(--theme-card-shadow);
+}
+
+.contact-section h2,
+.contact-section h3,
+.contact-section label {
+  color: var(--theme-text) !important;
+  transition: color 0.3s ease;
+}
+
+.contact-section p,
+.contact-section .contact-details-item {
+  color: var(--theme-text-muted) !important;
+  transition: color 0.3s ease;
+}
+
+.contact-section input, 
+.contact-section textarea {
+  background: var(--theme-input-bg) !important;
+  border: 1px solid var(--theme-border) !important;
+  color: var(--theme-input-text) !important;
+  transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border-radius: 6px;
+  outline: none;
+  font-size: 1rem;
+}
+
+.contact-section input:focus, 
+.contact-section textarea:focus {
+  border-color: var(--color-primary) !important;
+}
+
+/* ==========================================================================
+   8. DYNAMIC ISSUE TRACKER SECTION
+   ========================================================================== */
+.tracker-section {
+  padding: 6rem 0;
+  background: transparent !important;
+}
+
+.tracker-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.tracker-card,
+.issue-card {
+  background: var(--theme-card-bg) !important;
+  border: 1px solid var(--theme-border) !important;
+  color: var(--theme-text) !important;
+  border-radius: 12px;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.tracker-section h2,
+.tracker-section h3,
+.tracker-section h4,
+.tracker-section label,
+.issue-card-title {
+  color: var(--theme-text) !important;
+  transition: color 0.3s ease;
+}
+
+.tracker-section p,
+.tracker-section .issue-desc,
+.tracker-section .text-muted {
+  color: var(--theme-text-muted) !important;
+  transition: color 0.3s ease;
+}
+
+.tracker-section input,
+.tracker-section select,
+.tracker-section textarea {
+  background: var(--theme-input-bg) !important;
+  border: 1px solid var(--theme-border) !important;
+  color: var(--theme-input-text) !important;
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border-radius: 6px;
+  outline: none;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.tracker-section input:focus,
+.tracker-section select:focus,
+.tracker-section textarea:focus {
+  border-color: var(--color-primary) !important;
+}
+
+/* ==========================================================================
+   9. DYNAMIC PLAYER DASHBOARD PAGE LAYOUT
+   ========================================================================== */
+.dashboard-container,
+.player-dashboard,
+.dashboard-main-content {
+  background: transparent !important; /* Forces body dynamic background light image to show */
+  color: var(--theme-text) !important;
+  transition: all 0.3s ease;
+}
+
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+  padding-top: 70px;
+}
+
+/* Sidebar Navigation Drawer */
+.dashboard-sidebar {
+  width: 280px;
+  background: var(--theme-panel-bg) !important;
+  border-right: 1px solid var(--theme-border) !important;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  transition: all 0.3s ease;
+}
+
+.dashboard-sidebar-header {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--color-primary);
+  text-transform: uppercase;
+}
+
+.dashboard-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.dashboard-sidebar a {
+  color: var(--theme-text-muted) !important;
+  padding: 0.8rem 1rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.dashboard-sidebar a.active,
+.dashboard-sidebar a:hover {
+  color: var(--color-primary) !important;
+  background: var(--theme-input-bg) !important;
+}
+
+/* Dashboard Statistics & Profile Panel Cards */
+.dashboard-main-content {
+  flex: 1;
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.dashboard-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+}
+
+.dashboard-card,
+.stat-card,
+.profile-card,
+.activity-card {
+  background: var(--theme-card-bg) !important;
+  border: 1px solid var(--theme-border) !important;
+  color: var(--theme-text) !important;
+  border-radius: 12px;
+  padding: 2rem;
+  transition: all 0.3s ease;
+}
+
+.dashboard-card:hover,
+.stat-card:hover,
+.profile-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px var(--theme-card-shadow);
+}
+
+.dashboard-card h1,
+.dashboard-card h2,
+.dashboard-card h3,
+.dashboard-card h4,
+.stat-card .stat-val {
+  color: var(--theme-text) !important;
+  margin-bottom: 0.5rem;
+}
+
+.dashboard-card p,
+.stat-card .stat-label,
+.activity-card .activity-time {
+  color: var(--theme-text-muted) !important;
+}
+
+/* Dashboard Information Table Styles */
+.dashboard-table-container {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 8px;
+  border: 1px solid var(--theme-border);
+}
+
+.dashboard-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.dashboard-table th {
+  background: var(--theme-input-bg) !important;
+  color: var(--theme-text) !important;
+  border-bottom: 2px solid var(--theme-border) !important;
+  padding: 1rem 1.5rem;
+  font-weight: 700;
+}
+
+.dashboard-table td {
+  border-bottom: 1px solid var(--theme-border) !important;
+  color: var(--theme-text) !important;
+  padding: 1rem 1.5rem;
+}
+
+/* ==========================================================================
+   10. REGISTRATION, LOGIN & SECURITY CARD OVERLAYS
+   ========================================================================== */
+.form-card {
+  background: rgba(25, 25, 25, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid #1f2833;
+  padding: 2.5rem;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  text-align: center;
+}
+
+.form-card h2 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: #ffffff;
+}
+
+.form-group {
+  margin-bottom: 1.25rem;
+  text-align: left;
+}
+
+.form-group label {
+  display: block;
+  color: var(--color-primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.form-group input, 
+.form-group select {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  background: #e5e3dd;
+  border: 1px solid #1f2833;
+  border-radius: 6px;
+  color: #111111;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.form-group input:focus, 
+.form-group select:focus {
+  border-color: var(--color-primary);
+}
+
+.btn-submit {
+  width: 100%;
+  padding: 1rem;
+  background: #111111;
+  border: 1px solid var(--color-primary);
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 1rem;
+  transition: all 0.3s ease;
+}
+
+.btn-submit:hover {
+  background: var(--color-primary);
+  color: #ffffff;
+  box-shadow: 0 0 15px rgba(255, 87, 34, 0.4);
+}
+
+/* ==========================================================================
+   11. RESPONSIVE MEDIA QUERIES (Sizing Adaptations)
+   ========================================================================== */
+@media (max-width: 968px) {
+  .hero-container {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    text-align: center;
+  }
+  
+  .contact-container {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  
+  .dashboard-layout {
+    flex-direction: column;
+  }
+  
+  .dashboard-sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--theme-border);
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-container {
+    padding: 0 1.5rem;
+  }
+  
+  .nav-links {
+    display: none; /* Add responsive layout toggles here as needed */
+  }
+  
+  .main-title {
+    font-size: 2.8rem;
+  }
+  
+  .dashboard-main-content {
+    padding: 1.5rem;
+  }
+}
+.auth-success{width:min(100%,490px);margin:12px 0 0;padding:12px 14px;border:1px solid #35c98b55;border-radius:9px;background:#35c98b12;color:#7ce6b7;font-size:.82rem;line-height:1.5}
+@media(max-width:760px){.hero-container{grid-template-columns:1fr!important;gap:1.5rem!important;padding:1.2rem!important}.main-title{font-size:clamp(2.4rem,12vw,4rem)!important}.games-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))!important;gap:1rem!important;padding:0!important}.contact-container{grid-template-columns:1fr!important;gap:1.2rem!important;padding:0!important}.dashboard-main-content{padding:1rem!important}.dashboard-metrics-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))!important;gap:1rem!important}.dashboard-container{padding:1rem!important;padding-top:30px!important}.section-title{font-size:clamp(1.7rem,7vw,2.5rem)!important}.form-card{padding:1.25rem!important}.contact-section .contact-card,.contact-section .feedback-card{padding:1.3rem!important}}
+@media(max-width:420px){.auth-fields{grid-template-columns:1fr!important}.auth-header p{display:none}.auth-footer{gap:8px}.games-grid{grid-template-columns:1fr!important}}
+
+/* ARENA design-system refinements */
+:root{--color-primary:#ff633d;--color-primary-hover:#e94f2d;--color-accent-blue:#5c9cff;--theme-bg-image:none;--theme-bg-overlay:transparent;--theme-text:#f3f6fb;--theme-text-muted:#aab5c5;--theme-border:#273247;--theme-panel-bg:rgba(11,16,25,.94);--theme-card-bg:rgba(20,28,42,.88);--theme-input-bg:#101827;--theme-input-text:#f3f6fb;--theme-card-shadow:rgba(0,0,0,.28)}
+body.light-theme{--theme-bg-image:none!important;--theme-bg-overlay:transparent!important;--theme-text:#172033!important;--theme-text-muted:#586579!important;--theme-border:#dce3ed!important;--theme-panel-bg:rgba(255,255,255,.94)!important;--theme-card-bg:rgba(255,255,255,.92)!important;--theme-input-bg:#f4f7fb!important;--theme-input-text:#172033!important;--theme-card-shadow:rgba(25,45,75,.10)!important}
+html,body{background:#0b1019!important;background-image:none!important;color:var(--theme-text)!important}body.light-theme{background:#f4f7fb!important;background-image:none!important}
+.app-shell{min-height:100vh;background:transparent;color:var(--theme-text)}button,a,input,textarea,select{font-family:inherit}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #ff633d88;outline-offset:3px}
+.dashboard-container{padding-top:42px!important}.dashboard-container>div:first-child{max-width:1280px!important}.dashboard-container h1{font-size:clamp(1.7rem,4vw,3rem)!important;line-height:1.1}.dashboard-container .dashboard-card{border-radius:16px!important;background:var(--theme-card-bg)!important;border:1px solid var(--theme-border)!important;box-shadow:0 12px 35px var(--theme-card-shadow)}.dashboard-table-container{overflow-x:auto}.dashboard-table{min-width:520px}
+@media(max-width:640px){.dashboard-container{padding:28px 14px!important}.dashboard-container>div:first-child{align-items:flex-start!important;flex-direction:column!important;gap:18px}.dashboard-container>div[style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr)!important}.dashboard-container .dashboard-card{padding:18px!important}}
+
+
+/* PORKALAM cinematic superhero-inspired city backdrop */
+html, body {
+  background-color: #08101e !important;
+  background-image:
+    linear-gradient(115deg, rgba(5, 10, 20, .88), rgba(9, 18, 34, .78)),
+    url("https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=2200&q=85") !important;
+  background-position: center, center;
+  background-size: cover;
+  background-attachment: fixed;
+}
+body.light-theme {
+  background-color: #edf2f8 !important;
+  background-image:
+    linear-gradient(115deg, rgba(244, 248, 255, .88), rgba(255, 255, 255, .78)),
+    url("https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=2200&q=85") !important;
+  background-position: center, center;
+  background-size: cover;
+  background-attachment: fixed;
+}

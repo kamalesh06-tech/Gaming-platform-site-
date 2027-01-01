@@ -1,0 +1,152 @@
+.site-navbar{position:sticky;top:0;z-index:1000;min-height:76px;padding:0 clamp(16px,4vw,58px);display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--theme-panel-bg);backdrop-filter:blur(18px);border-bottom:1px solid var(--theme-border)}
+.site-brand{display:flex;align-items:center;gap:10px;border:0;background:none;color:var(--theme-text);font-size:1rem;font-weight:1000;letter-spacing:1.7px;cursor:pointer;white-space:nowrap}.brand-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#ff633d;color:#17100e}.brand-dot{color:#ff633d}
+.site-nav-links{display:flex;align-items:center;justify-content:flex-end;gap:clamp(4px,.8vw,12px)}.site-nav-links button{border:0;background:transparent;color:var(--theme-text-muted);font:inherit;font-size:.72rem;font-weight:800;padding:11px 9px;cursor:pointer;white-space:nowrap;border-radius:8px;transition:color .2s,background .2s}.site-nav-links button:hover,.site-nav-links button.active{color:#ff633d;background:#ff633d12}.site-nav-links .nav-profile-link{border-left:1px solid var(--theme-border);border-radius:0;padding-left:15px;color:var(--theme-text)}.site-nav-links .nav-theme{border:1px solid var(--theme-border)}.site-nav-links .nav-logout{color:#ff8068;border:1px solid #ff633d66}
+.site-menu-toggle{display:none;border:1px solid var(--theme-border);border-radius:9px;background:var(--theme-card-bg);color:var(--theme-text);font-size:1.2rem;padding:8px 12px;cursor:pointer}
+.site-page{width:min(1180px,calc(100% - 36px));margin:0 auto;padding:70px 0 90px;min-height:calc(100vh - 126px)}.page-heading{text-align:center;margin:0 auto 32px}.page-heading .eyebrow{color:#ff633d;font-size:.7rem;font-weight:900;letter-spacing:2px}.page-heading h1{font-size:clamp(2rem,5vw,3.6rem);margin:10px 0;color:var(--theme-text)}.page-heading h1 span{color:#ff633d}.page-heading p{color:var(--theme-text-muted)}
+.profile-card{width:min(620px,100%);margin:0 auto;padding:clamp(20px,4vw,36px);display:grid;gap:16px;background:var(--theme-card-bg);border:1px solid var(--theme-border);border-radius:18px;backdrop-filter:blur(12px)}.profile-card label{display:grid;gap:7px;color:var(--theme-text-muted);font-size:.82rem;font-weight:750}.profile-card input{width:100%;min-height:46px;padding:0 13px;border-radius:9px;border:1px solid var(--theme-border);background:var(--theme-input-bg);color:var(--theme-input-text);font:inherit}.profile-card input:disabled{opacity:.65}.profile-message{color:var(--theme-text);font-size:.85rem;line-height:1.6}.profile-actions{display:flex;flex-wrap:wrap;gap:10px}.primary-action,.danger-action{border:0;border-radius:9px;padding:13px 17px;font-weight:900;cursor:pointer}.primary-action{background:#ff633d;color:#17100e}.danger-action{background:transparent;color:#ff8068;border:1px solid #ff8068}.primary-action:disabled,.danger-action:disabled{opacity:.6;cursor:wait}
+.site-footer{min-height:62px;padding:16px clamp(16px,4vw,54px);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--theme-panel-bg);border-top:1px solid var(--theme-border);color:var(--theme-text-muted);font-size:.64rem;font-weight:850;letter-spacing:1px}.site-footer b{color:var(--theme-text)}.site-footer a{color:#ff633d;text-decoration:none}.site-toast{position:fixed;right:20px;bottom:20px;z-index:1200;padding:14px 18px;border:1px solid #ff633d66;border-radius:10px;background:var(--theme-panel-bg);color:var(--theme-text);box-shadow:0 12px 35px #0004}.app-loading{min-height:100vh;display:grid;place-content:center;justify-items:center;gap:12px;background:#080b12;color:#fff}.loading-mark{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:#ff633d;color:#111;font-size:1.5rem;font-weight:1000}
+@media(max-width:1180px){.site-menu-toggle{display:block}.site-nav-links{display:none;position:absolute;top:calc(100% + 1px);right:12px;left:12px;max-height:calc(100vh - 90px);overflow:auto;padding:12px;background:var(--theme-panel-bg);border:1px solid var(--theme-border);border-radius:0 0 14px 14px;box-shadow:0 18px 40px #0005;align-items:stretch;flex-direction:column;gap:4px}.site-nav-links.is-open{display:flex}.site-nav-links button{text-align:left;padding:12px}.site-nav-links .nav-profile-link{border-left:0;border-top:1px solid var(--theme-border);border-radius:0;padding:14px 8px 8px}.site-nav-links .nav-theme,.site-nav-links .nav-logout{width:100%}}
+@media(max-width:560px){.site-navbar{min-height:64px}.site-brand{font-size:.93rem}.site-footer{justify-content:center;text-align:center}.site-page{padding-top:42px}}
+
+.profile-back{display:inline-flex;align-items:center;gap:10px;margin:0 0 28px;padding:11px 15px;border:1px solid var(--theme-border);border-radius:9px;background:var(--theme-card-bg);color:var(--theme-text);font-size:.72rem;font-weight:900;letter-spacing:.7px;cursor:pointer;transition:transform .2s,border-color .2s}.profile-back:hover{transform:translateX(-3px);border-color:#ff633d}.profile-back span{font-size:1.2rem;color:#ff633d}.profile-message.error{padding:11px 13px;border:1px solid #e05a5366;border-radius:8px;color:var(--theme-text);background:#e05a5315}
+
+
+/* =========================================================
+   AVENGERS / MARVEL DESIGN SYSTEM — ALL SIGNED-IN PAGES
+   Shared visual layer only; page layouts and behaviour stay intact.
+   ========================================================= */
+:root{
+  --color-primary:#e5b84b;
+  --color-primary-hover:#c9952e;
+  --color-accent-blue:#7bb7ff;
+  --theme-text:#f3f6fb;
+  --theme-text-muted:#bac6d7;
+  --theme-border:rgba(229,184,75,.28);
+  --theme-panel-bg:rgba(5,11,21,.94);
+  --theme-card-bg:rgba(10,19,33,.88);
+  --theme-input-bg:rgba(4,10,19,.92);
+  --theme-input-text:#f3f6fb;
+  --theme-card-shadow:rgba(0,0,0,.38);
+}
+html,body{
+  background-color:#050a13!important;
+  background-image:linear-gradient(115deg,rgba(3,8,17,.90),rgba(5,12,24,.78)),url("https://wallpapers.com/images/hd/2560-x-1080-marvel-luuk699edpyc1wt9.jpg")!important;
+  background-position:center center!important;
+  background-size:cover!important;
+  background-attachment:fixed!important;
+  color:var(--theme-text)!important;
+}
+body.light-theme{
+  --theme-text:#172033;
+  --theme-text-muted:#526078;
+  --theme-border:rgba(169,128,39,.36);
+  --theme-panel-bg:rgba(247,249,253,.96);
+  --theme-card-bg:rgba(250,252,255,.92);
+  --theme-input-bg:rgba(255,255,255,.96);
+  --theme-input-text:#172033;
+  --theme-card-shadow:rgba(24,39,62,.13);
+  background-color:#edf2f8!important;
+  background-image:linear-gradient(115deg,rgba(239,244,251,.91),rgba(255,255,255,.82)),url("https://wallpapers.com/images/hd/2560-x-1080-marvel-luuk699edpyc1wt9.jpg")!important;
+  color:var(--theme-text)!important;
+}
+.app-shell{min-height:100vh;background:transparent!important;color:var(--theme-text)!important}
+.site-navbar{
+  background:rgba(4,10,19,.94)!important;
+  border-bottom:1px solid rgba(229,184,75,.48)!important;
+  box-shadow:0 8px 28px rgba(0,0,0,.22);
+}
+.site-brand{color:#fff!important}
+.brand-mark{background:linear-gradient(135deg,#f5d477,#c9952e)!important;color:#17120a!important;box-shadow:0 0 22px #e5b84b40}
+.brand-dot{color:#e5b84b!important}
+.site-nav-links button:hover,.site-nav-links button.active{color:#f4cf70!important;background:#e5b84b18!important}
+.site-nav-links .nav-profile-link{border-color:#e5b84b55!important;color:#fff!important}
+.site-nav-links .nav-theme{border-color:#e5b84b77!important;color:#f4cf70!important}
+.site-nav-links .nav-logout{border-color:#c64b46!important;color:#ffaaa3!important}
+.site-menu-toggle{border-color:#e5b84b66!important;color:#f4cf70!important}
+.site-page{color:var(--theme-text)!important}
+.site-page h1,.site-page h2,.site-page h3,.site-page h4{color:var(--theme-text)}
+.site-page h1 em,.site-page h2 em,.page-heading h1 span{color:#e5b84b!important}
+.home-kicker,.arena-kicker,.arena-card-label,.tracker-card-kicker,.contact-pro-label,.page-heading .eyebrow{color:#e5b84b!important}
+.site-page p,.site-page small,.site-page label{color:var(--theme-text-muted)}
+.profile-card,.arena-card,.tracker-form-card,.tracker-list-card,.contact-pro-info,.contact-pro-form,.tracker-ticket,.profile-back{
+  background:var(--theme-card-bg)!important;
+  border-color:var(--theme-border)!important;
+  box-shadow:0 14px 38px var(--theme-card-shadow);
+  backdrop-filter:blur(14px);
+}
+.profile-card label,.arena-form label,.tracker-form-card label,.contact-pro-form label{color:var(--theme-text-muted)!important}
+.site-page input,.site-page select,.site-page textarea{
+  background:var(--theme-input-bg)!important;
+  border-color:var(--theme-border)!important;
+  color:var(--theme-input-text)!important;
+}
+.site-page input::placeholder,.site-page textarea::placeholder{color:var(--theme-text-muted)!important;opacity:.75}
+.site-page input:focus,.site-page select:focus,.site-page textarea:focus{
+  border-color:#e5b84b!important;
+  box-shadow:0 0 0 3px #e5b84b22!important;
+}
+.site-page button.primary-action,.site-page button.arena-submit,.site-page button.tracker-submit,.site-page .contact-pro-form button{
+  background:linear-gradient(135deg,#f5d477,#c9952e)!important;
+  border:1px solid #f8df9b!important;
+  color:#17120a!important;
+}
+.site-page button.danger-action{background:rgba(165,42,42,.12)!important;border-color:#d45a54!important;color:#ffaaa3!important}
+.site-page a{color:#f0c65c}
+.site-page a:hover{color:#ffe29a}
+.site-footer{
+  background:rgba(4,10,19,.95)!important;
+  border-top:1px solid rgba(229,184,75,.38)!important;
+  color:#aebbd0!important;
+}
+.site-footer b{color:#fff!important}
+.site-footer a{color:#f0c65c!important}
+.site-toast{border-color:#e5b84b88!important;background:rgba(5,11,21,.97)!important;color:#fff!important}
+.arena-tags span,.arena-count{border-color:#e5b84b55!important}
+.arena-empty{border-color:#e5b84b55!important;background:var(--theme-card-bg)}
+.arena-scrim-top span,.tracker-stats button.selected{background:#e5b84b1c!important;color:#f0c65c!important;border-color:#e5b84b!important}
+.tracker-ticket-top>b,.tracker-empty>span,.tracker-ticket-meta .ticket-status{color:#e5b84b!important}
+.contact-socials>a>span{background:#e5b84b1c!important;color:#f0c65c!important}
+.contact-socials>a:hover{border-color:#e5b84b!important}
+.admin-console{color:var(--theme-text)!important}
+.admin-sidebar{background:rgba(4,10,19,.96)!important;border-color:#e5b84b55!important}
+.admin-emblem>span,.admin-sidebar>button span,.admin-module>span{color:#f0c65c!important;border-color:#e5b84b!important}
+.admin-sidebar>button:hover,.admin-sidebar>button.selected{border-color:#e5b84b88!important}
+.admin-kicker,.admin-live i{color:#f0c65c!important}
+.admin-topline h1 em,.admin-hero-strip span,.admin-summary article:before{color:#f0c65c!important}
+.admin-hero-strip,.admin-summary article,.admin-table-card{border-color:#e5b84b44!important}
+.admin-table-heading button{border-color:#e5b84b88!important;background:#e5b84b18!important;color:#f0c65c!important}
+body.light-theme .site-navbar,body.light-theme .site-footer{
+  background:rgba(8,15,27,.96)!important;
+  color:#e7edf6!important;
+}
+body.light-theme .site-brand,body.light-theme .site-nav-links .nav-profile-link,body.light-theme .site-footer b{color:#fff!important}
+body.light-theme .site-page h1,body.light-theme .site-page h2,body.light-theme .site-page h3,body.light-theme .site-page h4{color:#172033}
+body.light-theme .site-page h1 em,body.light-theme .site-page h2 em{color:#946b12!important}
+body.light-theme .site-page p,body.light-theme .site-page small,body.light-theme .site-page label{color:#526078}
+body.light-theme .profile-card,body.light-theme .arena-card,body.light-theme .tracker-form-card,body.light-theme .tracker-list-card,body.light-theme .contact-pro-info,body.light-theme .contact-pro-form,body.light-theme .tracker-ticket{
+  background:rgba(250,252,255,.94)!important;
+  border-color:#c8a64e!important;
+}
+body.light-theme .site-page input,body.light-theme .site-page select,body.light-theme .site-page textarea{background:#fff!important;color:#172033!important;border-color:#d5c28e!important}
+body.light-theme .site-page input::placeholder,body.light-theme .site-page textarea::placeholder{color:#64748b!important}
+body.light-theme .site-page button.danger-action{color:#a73535!important}
+body.light-theme .site-page a{color:#8a6413}
+body.light-theme .site-toast{background:rgba(8,15,27,.97)!important;color:#fff!important}
+body.light-theme .admin-topline h1,body.light-theme .admin-section-title h2,body.light-theme .admin-table-heading h2{color:#fff!important}
+@media(max-width:560px){
+  html,body{background-attachment:scroll!important}
+  .site-navbar{padding-inline:14px}
+}
+
+
+/* One consistent notification system for every page and both auth screens. */
+.site-toast{display:flex;align-items:center;gap:11px;max-width:min(440px,calc(100vw - 32px));padding:13px 17px;border:1px solid transparent;border-radius:12px;font-size:.82rem;font-weight:750;line-height:1.45;box-shadow:0 16px 42px rgba(0,0,0,.32);backdrop-filter:blur(16px);animation:site-toast-in .18s ease-out}
+.site-toast>span{flex:0 0 23px;width:23px;height:23px;display:grid;place-items:center;border-radius:50%;font-size:.8rem;font-weight:1000}
+.site-toast.success{background:rgba(7,39,27,.97)!important;border-color:#22c55e!important;color:#dcfce7!important}
+.site-toast.success>span{background:#22c55e;color:#052e16}
+.site-toast.error{background:rgba(54,13,17,.98)!important;border-color:#ef4444!important;color:#fee2e2!important}
+.site-toast.error>span{background:#ef4444;color:#450a0a}
+.site-toast.info{background:rgba(12,29,50,.98)!important;border-color:#60a5fa!important;color:#dbeafe!important}
+.site-toast.info>span{background:#60a5fa;color:#082f49}
+@keyframes site-toast-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:560px){.site-toast{right:12px;bottom:12px;left:12px;max-width:none;font-size:.78rem}}

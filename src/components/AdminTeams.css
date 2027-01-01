@@ -1,0 +1,178 @@
+
+.admin-teams-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.admin-team-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.admin-team-stats article {
+  padding: 18px;
+  border: 1px solid var(--admin-border, rgba(128,128,128,.2));
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-team-stats article span {
+  font-size: 10px;
+  letter-spacing: 1px;
+  opacity: .7;
+}
+
+.admin-team-stats article b {
+  font-size: 25px;
+}
+
+.admin-team-search {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid var(--admin-border, rgba(128,128,128,.25));
+  border-radius: 9px;
+  background: transparent;
+  color: inherit;
+  outline: none;
+}
+
+.admin-team-list {
+  display: grid;
+  gap: 14px;
+}
+
+.admin-team-card {
+  padding: 20px;
+  border: 1px solid var(--admin-border, rgba(128,128,128,.2));
+  border-radius: 13px;
+  min-width: 0;
+}
+
+.admin-team-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.admin-team-card-head h3 {
+  margin: 7px 0;
+  font-size: 20px;
+}
+
+.admin-team-card-head p,
+.admin-team-description {
+  opacity: .75;
+  font-size: 13px;
+}
+
+.admin-team-game {
+  font-size: 11px;
+  letter-spacing: 1px;
+  opacity: .7;
+  text-transform: uppercase;
+}
+
+.admin-team-visibility {
+  font-size: 11px;
+  padding: 6px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+  background: rgba(128,128,128,.13);
+}
+
+.admin-team-visibility.open {
+  color: #219b68;
+}
+
+.admin-team-visibility.private {
+  color: #c58b35;
+}
+
+.admin-team-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 15px;
+  padding-top: 13px;
+  border-top: 1px solid var(--admin-border, rgba(128,128,128,.2));
+  font-size: 12px;
+  opacity: .75;
+}
+
+.admin-team-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.admin-team-actions button {
+  padding: 9px 13px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.admin-team-remove {
+  color: #e05a5a;
+  border: 1px solid rgba(224,90,90,.4);
+  background: transparent;
+}
+
+.admin-team-actions button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.admin-team-roster {
+  margin-top: 17px;
+  padding-top: 15px;
+  border-top: 1px solid var(--admin-border, rgba(128,128,128,.2));
+}
+
+.admin-team-roster > b {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.admin-team-member {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--admin-border, rgba(128,128,128,.12));
+  font-size: 13px;
+}
+
+.admin-team-member small {
+  display: inline-block;
+  margin-left: 9px;
+  color: #219b68;
+  font-size: 10px;
+}
+
+.admin-team-member > span:last-child {
+  opacity: .65;
+  font-size: 11px;
+}
+
+@media (max-width: 700px) {
+  .admin-team-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-team-card-head {
+    flex-direction: column;
+  }
+
+  .admin-team-member {
+    align-items: flex-start;
+  }
+}

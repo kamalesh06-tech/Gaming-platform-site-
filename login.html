@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gamer Login - Por Kalam</title>
+  <style>
+    /* Reset and Base Dark Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #0a0a0a;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    /* Login Card Container */
+    .login-card {
+      background: #121212;
+      padding: 2.5rem;
+      border-radius: 8px;
+      border: 1px solid #222;
+      width: 100%;
+      max-width: 380px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    }
+
+    .login-card h3 {
+      color: #ff5722;
+      margin-bottom: 1.5rem;
+      text-align: center;
+      text-transform: uppercase;
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+    }
+
+    /* Form Layout */
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .input-group label {
+      font-size: 0.8rem;
+      color: #aaa;
+      text-transform: uppercase;
+    }
+
+    /* Inputs with strict typing */
+    .login-input {
+      padding: 0.8rem;
+      background: #1c1c1c;
+      border: 1px solid #333;
+      color: #fff;
+      border-radius: 4px;
+      width: 100%;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .login-input:focus {
+      border-color: #ff5722;
+    }
+
+    /* Custom Error Display */
+    .error-message {
+      color: #ff4444;
+      font-size: 0.85rem;
+      font-weight: bold;
+      text-align: center;
+      display: none; /* Hidden by default */
+      margin-top: 0.5rem;
+    }
+
+    /* Action Button */
+    .login-btn {
+      background: #ff5722;
+      color: #fff;
+      border: none;
+      padding: 0.8rem;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 4px;
+      text-transform: uppercase;
+      font-size: 1rem;
+      transition: background 0.2s ease;
+      margin-top: 0.5rem;
+    }
+
+    .login-btn:hover {
+      background: #e64a19;
+    }
+
+    /* Footer link */
+    .switch-prompt {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #aaa;
+      margin-top: 1.5rem;
+    }
+
+    .switch-prompt a {
+      color: #ff5722;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .switch-prompt a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-card">
+    <h3>Gamer Login</h3>
+    
+    <form id="loginForm" class="login-form" novalidate>
+      
+      <!-- Email Input with strictly matching pattern validation -->
+      <div class="input-group">
+        <label for="email">Email Address</label>
+        <input 
+          type="email" 
+          id="email" 
+          class="login-input" 
+          placeholder="name@domain.com" 
+          required
+        >
+      </div>
+      
+      <!-- Password Input -->
+      <div class="input-group">
+        <label for="password">Password</label>
+        <input 
+          type="password" 
+          id="password" 
+          class="login-input" 
+          placeholder="Enter your password" 
+          required
+        >
+      </div>
+
+      <!-- Live Error Message Section -->
+      <div id="errorBox" class="error-message"></div>
+      
+      <button type="submit" class="login-btn">Log In</button>
+    </form>
+
+    <div class="switch-prompt">
+      New gamer? <a href="#">Create an Account</a>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      
+      const emailInput = document.getElementById("email").value.trim();
+      const passwordInput = document.getElementById("password").value;
+      const errorBox = document.getElementById("errorBox");
+
+      // 1. Strict Email Regex Validation (checks for '@' and '.com' or other valid TLDs)
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(emailInput)) {
+        showError("Please enter a valid email address structure (e.g., name@domain.com).");
+        return;
+      }
+
+      // 2. Simple Client Validation for password length
+      if (passwordInput.length === 0) {
+        showError("Password cannot be empty.");
+        return;
+      }
+
+      // 3. Clear errors if everything matches
+      hideError();
+
+      // Mock DB login check simulation matching your Admin credentials or registered LocalStorage
+      if (emailInput === "admin@gmail.com" && passwordInput === "admin123") {
+        alert("Admin Login Successful! Redirecting to Control Center...");
+        // window.location.href = "admin.html"; // Redirect path
+        return;
+      }
+
+      // Check user local storage array
+      const userDatabase = JSON.parse(localStorage.getItem("userDatabase")) || [];
+      const matchedUser = userDatabase.find(user => user.email.toLowerCase() === emailInput.toLowerCase());
+
+      if (matchedUser && matchedUser.password === passwordInput) {
+        alert(`Welcome back, ${matchedUser.gamerTag || matchedUser.name}!`);
+        // window.location.href = "dashboard.html"; // Redirect path
+      } else {
+        showError("Invalid Email ID or Password. Please try again.");
+      }
+    });
+
+    // Error helper utilities
+    function showError(message) {
+      const errorBox = document.getElementById("errorBox");
+      errorBox.textContent = message;
+      errorBox.style.display = "block";
+    }
+
+    function hideError() {
+      const errorBox = document.getElementById("errorBox");
+      errorBox.textContent = "";
+      errorBox.style.display = "none";
+    }
+  </script>
+</body>
+</html>

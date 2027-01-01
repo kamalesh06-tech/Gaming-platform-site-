@@ -1,0 +1,340 @@
+/* Separate superhero-inspired admin command centre */
+body.admin-mode{background-color:#050a13!important;background-image:linear-gradient(115deg,rgba(3,8,17,.91),rgba(5,12,24,.78)),url("https://wallpapers.com/images/hd/2560-x-1080-marvel-luuk699edpyc1wt9.jpg")!important;background-size:cover!important;background-position:center!important;background-attachment:fixed!important}
+body.admin-mode.light-theme{background-color:#08101c!important;background-image:linear-gradient(115deg,rgba(3,8,17,.88),rgba(5,12,24,.74)),url("https://wallpapers.com/images/hd/2560-x-1080-marvel-luuk699edpyc1wt9.jpg")!important}
+.admin-console{width:100%!important;max-width:none!important;min-height:calc(100vh - 70px);padding:0!important;margin:0!important;display:grid;grid-template-columns:252px minmax(0,1fr);gap:0;color:#f3f6fb!important}
+.admin-sidebar{position:sticky;top:70px;height:calc(100vh - 70px);min-height:600px;padding:27px 17px 18px;background:rgba(5,10,19,.94);border-right:1px solid rgba(255,255,255,.12);backdrop-filter:blur(18px);display:flex;flex-direction:column;gap:8px;z-index:3}
+.admin-emblem{display:flex;align-items:center;gap:12px;padding:7px 8px 25px;border-bottom:1px solid rgba(255,255,255,.1)}
+.admin-emblem>span{width:43px;height:43px;display:grid;place-items:center;border:2px solid #e5b84b;border-radius:50%;color:#e5b84b;font-size:1.45rem;font-weight:950;box-shadow:0 0 20px #e5b84b35}
+.admin-emblem div{display:grid;gap:3px}.admin-emblem b{font-size:.86rem;letter-spacing:2px;color:#fff}.admin-emblem small{font-size:.55rem;letter-spacing:2px;color:#e5b84b;font-weight:900}
+.admin-side-label{margin:20px 9px 6px;color:#77859b;font-size:.57rem;font-weight:900;letter-spacing:1.8px}
+.admin-sidebar>button{display:flex;align-items:center;gap:12px;padding:12px 13px;border:1px solid transparent;border-radius:8px;background:transparent;color:#b8c4d6;text-align:left;font-size:.82rem;font-weight:700;cursor:pointer}
+.admin-sidebar>button span{width:18px;color:#e5b84b;font-size:1.05rem}.admin-sidebar>button:hover,.admin-sidebar>button.selected{background:linear-gradient(90deg,#e5b84b20,transparent);border-color:#e5b84b55;color:#fff}.admin-sidebar>button.selected{box-shadow:inset 3px 0 #e5b84b}
+.admin-module{display:flex;align-items:center;gap:11px;padding:10px 12px;color:#748198;opacity:.8}.admin-module>span{width:19px;color:#e5b84b}.admin-module div{display:grid;gap:3px}.admin-module b{font-size:.73rem}.admin-module small{font-size:.57rem;color:#e5b84b}
+.admin-sidebar-bottom{margin-top:auto;padding:15px 8px 0;border-top:1px solid #ffffff18;display:grid;gap:12px}.admin-sidebar-bottom>span{font-size:.53rem;letter-spacing:1.1px;color:#7f8da3;font-weight:900}.admin-sidebar-bottom button{border:1px solid #e05a52;background:#e05a5214;color:#ff8b82;border-radius:7px;padding:10px;text-align:left;font-weight:800;cursor:pointer}
+.admin-main{width:100%;max-width:1450px;margin:0 auto;padding:42px clamp(20px,4vw,60px) 28px;min-width:0}
+.admin-topline{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:27px}.admin-kicker{font-size:.62rem;letter-spacing:2px;color:#e5b84b;font-weight:950}.admin-topline h1{font-size:clamp(2.1rem,4vw,3.6rem);letter-spacing:-.055em;margin:10px 0 7px;color:#fff}.admin-topline h1 em{color:#e5b84b;font-style:normal}.admin-topline p{color:#b3bfd0;font-size:.88rem}.admin-live{display:flex;align-items:center;gap:8px;white-space:nowrap;padding:9px 12px;border:1px solid #36c99555;border-radius:20px;background:#36c99512;color:#8ce8c5;font-size:.57rem;font-weight:900;letter-spacing:1px}.admin-live i{width:7px;height:7px;border-radius:50%;background:#36c995;box-shadow:0 0 10px #36c995}
+.admin-hero-strip{position:relative;overflow:hidden;min-height:190px;padding:27px 30px;border:1px solid #e5b84b45;border-radius:13px;background:linear-gradient(100deg,rgba(12,20,34,.97),rgba(19,29,46,.82)),url("https://wallpapers.com/images/hd/2560-x-1080-marvel-luuk699edpyc1wt9.jpg") center 38%/cover;margin-bottom:27px}.admin-hero-strip>div:first-child{position:relative;z-index:1}.admin-hero-strip span{color:#e5b84b;font-size:.57rem;font-weight:950;letter-spacing:2px}.admin-hero-strip h2{font-size:clamp(1.35rem,3vw,2.1rem);line-height:1.2;margin:10px 0;color:#fff}.admin-hero-strip p{color:#b8c4d6;font-size:.8rem}.admin-hero-mark{position:absolute;right:5%;top:50%;transform:translateY(-50%);font-size:10rem;line-height:1;font-weight:1000;color:#e5b84b12;text-shadow:0 0 35px #e5b84b20}
+.admin-section-title{display:flex;justify-content:space-between;align-items:center;margin:0 0 13px}.admin-section-title h2{font-size:1.05rem;color:#fff}.admin-section-title span{font-size:.56rem;letter-spacing:1.2px;color:#8b9ab0;font-weight:900}
+.admin-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 19px}.admin-summary article,.admin-table-card{padding:20px;border:1px solid #ffffff19;border-radius:11px;background:rgba(8,15,27,.87);backdrop-filter:blur(14px);box-shadow:0 12px 35px #0004}.admin-summary article{display:grid;gap:9px;position:relative;overflow:hidden}.admin-summary article:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#e5b84b}.admin-summary span,.admin-table-heading>span{font-size:.58rem;letter-spacing:1.2px;font-weight:950;color:#9aa8bb}.admin-summary b{font-size:2rem;color:#fff}.admin-summary small{color:#8796aa;font-size:.67rem}
+.admin-table-heading{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:16px}.admin-table-heading h2{font-size:1.08rem;color:#fff}.admin-table-heading p{margin-top:5px;color:#94a2b6;font-size:.7rem}.admin-table-heading button{border:1px solid #e5b84b70;background:#e5b84b12;color:#f0ca68;padding:9px 12px;border-radius:7px;font-size:.68rem;font-weight:900;cursor:pointer}.admin-table-wrap{overflow-x:auto}.admin-table-wrap table{width:100%;border-collapse:collapse;min-width:600px}.admin-table-wrap th,.admin-table-wrap td{text-align:left;padding:13px 12px;border-bottom:1px solid #ffffff12;font-size:.75rem;color:#e2e8f0}.admin-table-wrap th{color:#91a0b5;font-size:.59rem;letter-spacing:.8px}.admin-table-wrap tbody tr:hover{background:#ffffff08}.admin-role,.player-role{padding:5px 8px;border-radius:5px;font-size:.59rem;font-weight:900}.admin-role{background:#e5b84b20;color:#f0ca68}.player-role{background:#5c9cff18;color:#82b5ff}.admin-error{color:#ff8c83;font-size:.82rem;line-height:1.6}.admin-privacy{margin-top:16px;color:#75849a;font-size:.58rem;letter-spacing:.8px}
+@media(max-width:850px){.admin-console{grid-template-columns:1fr}.admin-sidebar{position:relative;top:auto;height:auto;min-height:0;padding:13px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.admin-emblem{grid-column:1/-1;padding:3px 5px 12px}.admin-side-label{grid-column:1/-1;margin:9px 5px 2px}.admin-sidebar>button{padding:10px;font-size:.72rem}.admin-module{padding:7px 9px}.admin-sidebar-bottom{grid-column:1/-1;margin-top:7px}.admin-main{padding:25px 15px}.admin-topline{flex-direction:column}.admin-summary{grid-template-columns:1fr}.admin-hero-strip{padding:22px 18px}.admin-hero-mark{font-size:7rem}}
+@media(max-width:420px){.admin-sidebar{grid-template-columns:1fr 1fr}.admin-module b{font-size:.66rem}.admin-live{font-size:.5rem}}
+
+
+/* Light mode: retain the Avengers artwork with a bright command-centre finish */
+body.admin-mode.light-theme .admin-sidebar{background:rgba(13,20,33,.94);border-color:#d5b65c55}
+body.admin-mode.light-theme .admin-main{color:#172033}
+body.admin-mode.light-theme .admin-topline h1,body.admin-mode.light-theme .admin-section-title h2{color:#fff}
+body.admin-mode.light-theme .admin-topline p{color:#d4dceb}
+body.admin-mode.light-theme .admin-hero-strip{background:linear-gradient(100deg,rgba(239,244,251,.94),rgba(255,255,255,.82)),url("https://wallpapers.com/images/hd/2560-x-1080-marvel-luuk699edpyc1wt9.jpg") center 38%/cover;border-color:#c69b35}
+body.admin-mode.light-theme .admin-hero-strip h2{color:#172033}
+body.admin-mode.light-theme .admin-hero-strip p{color:#46546a}
+body.admin-mode.light-theme .admin-hero-strip span{color:#946b12}
+body.admin-mode.light-theme .admin-summary article,body.admin-mode.light-theme .admin-table-card{background:rgba(250,252,255,.94);border-color:#cbd5e1;box-shadow:0 12px 35px rgba(12,25,45,.12)}
+body.admin-mode.light-theme .admin-summary span,body.admin-mode.light-theme .admin-table-heading>span{color:#65738a}
+body.admin-mode.light-theme .admin-summary b,body.admin-mode.light-theme .admin-table-heading h2{color:#172033}
+body.admin-mode.light-theme .admin-summary small,body.admin-mode.light-theme .admin-table-heading p{color:#64748b}
+body.admin-mode.light-theme .admin-table-wrap th,body.admin-mode.light-theme .admin-table-wrap td{color:#25334a;border-color:#dce3ed}
+body.admin-mode.light-theme .admin-table-wrap th{color:#64748b}
+body.admin-mode.light-theme .admin-table-wrap tbody tr:hover{background:#e8eef7}
+body.admin-mode.light-theme .admin-privacy{color:#c4cfdf}
+
+/* Player Hub: matching Avengers-inspired artwork and gold/red highlights */
+.player-hub{position:relative;isolation:isolate;padding-top:38px!important}
+.player-hub:before{content:"";position:absolute;z-index:-1;inset:0 -28px 20px;border:1px solid rgba(229,184,75,.2);border-radius:20px;background:linear-gradient(115deg,rgba(4,10,20,.91),rgba(7,15,28,.78)),url("https://wallpapers.com/images/hd/2560-x-1080-marvel-luuk699edpyc1wt9.jpg") center/cover fixed;pointer-events:none}
+.player-hub .hub-welcome{padding:30px 25px 55px}
+.player-hub .hub-welcome h1{color:#fff}
+.player-hub .hub-greeting,.player-hub .hub-intro,.player-hub .hub-section-head>p,.player-hub .hub-action p,.player-hub .hub-help p{color:#c1ccdc}
+.player-hub .hub-section-head h2,.player-hub .hub-action h3,.player-hub .hub-help h2{color:#fff}
+.player-hub .hub-visual{border-color:#e5b84b66;background:linear-gradient(145deg,rgba(11,20,36,.9),rgba(5,9,17,.96)),url("https://wallpapers.com/images/hd/2560-x-1080-marvel-luuk699edpyc1wt9.jpg") center/cover}
+.player-hub .hub-action,.player-hub .hub-help{background:rgba(8,15,27,.88);border-color:#ffffff24;backdrop-filter:blur(13px)}
+.player-hub .hub-action:hover{border-color:#e5b84b}
+.player-hub .hub-action-top{color:#e5b84b}
+.player-hub .hub-title-dot{color:#e5b84b}
+.player-hub .hub-main-action,.player-hub .hub-help button{background:#e5b84b;border-color:#e5b84b;color:#15100a}
+.player-hub .hub-alt-action{background:#101a2b;border-color:#e5b84b66;color:#fff}
+.player-hub .hub-action button{color:#f0c65c}
+body.light-theme .player-hub:before{background:linear-gradient(115deg,rgba(241,246,253,.91),rgba(255,255,255,.79)),url("https://wallpapers.com/images/hd/2560-x-1080-marvel-luuk699edpyc1wt9.jpg") center/cover fixed;border-color:#c69b35}
+body.light-theme .player-hub .hub-welcome h1,body.light-theme .player-hub .hub-section-head h2,body.light-theme .player-hub .hub-action h3,body.light-theme .player-hub .hub-help h2{color:#172033}
+body.light-theme .player-hub .hub-greeting,body.light-theme .player-hub .hub-intro,body.light-theme .player-hub .hub-section-head>p,body.light-theme .player-hub .hub-action p,body.light-theme .player-hub .hub-help p{color:#46546a}
+body.light-theme .player-hub .hub-action,body.light-theme .player-hub .hub-help{background:rgba(250,252,255,.92);border-color:#cbd5e1;box-shadow:0 12px 30px rgba(12,25,45,.12)}
+body.light-theme .player-hub .hub-alt-action{background:#fff;color:#172033;border-color:#c69b35}
+body.light-theme .player-hub .hub-action-top,body.light-theme .player-hub .hub-action button{color:#946b12}
+body.light-theme .player-hub .hub-visual{background:linear-gradient(145deg,rgba(12,20,35,.86),rgba(5,9,17,.94)),url("https://wallpapers.com/images/hd/2560-x-1080-marvel-luuk699edpyc1wt9.jpg") center/cover}
+@media(max-width:560px){.player-hub:before{inset:0 -14px 12px}.player-hub .hub-welcome{padding:20px 10px 38px}}
+
+
+/* Refined admin console UI — layered spacing, hierarchy and responsive rhythm */
+.admin-console{
+  display:grid!important;grid-template-columns:260px minmax(0,1fr)!important;
+  width:100%!important;max-width:none!important;min-height:calc(100vh - 70px)!important;
+  padding:0!important;margin:0!important;gap:0!important;
+}
+.admin-sidebar{
+  position:sticky!important;top:70px!important;height:calc(100vh - 70px)!important;
+  min-height:620px!important;padding:30px 18px 20px!important;
+  gap:9px!important;border-right:1px solid rgba(229,184,75,.2)!important;
+}
+.admin-emblem{padding:5px 8px 24px!important;margin-bottom:8px!important}
+.admin-sidebar>button{min-height:44px!important;padding:11px 13px!important;border-radius:10px!important;font-size:.78rem!important;transition:background .2s,border-color .2s,transform .2s!important}
+.admin-sidebar>button:hover{transform:translateX(2px)}
+.admin-side-label{margin:18px 10px 7px!important;font-size:.56rem!important}
+.admin-module{min-height:42px!important;padding:9px 12px!important;border-radius:9px}
+.admin-sidebar-bottom{padding-top:17px!important}
+.admin-main{width:100%!important;max-width:1540px!important;padding:42px clamp(24px,4vw,64px) 34px!important}
+.admin-topline{align-items:center!important;gap:24px!important;margin-bottom:30px!important}
+.admin-topline h1{font-size:clamp(2.2rem,3.2vw,3.35rem)!important;line-height:1.08!important;letter-spacing:-.045em!important;margin:12px 0 10px!important}
+.admin-topline p{max-width:650px;line-height:1.65!important;margin:0!important}
+.admin-kicker{font-size:.6rem!important;letter-spacing:2.1px!important}
+.admin-live{flex:0 0 auto;padding:10px 14px!important}
+.admin-hero-strip{
+  min-height:205px!important;display:flex;align-items:center;padding:32px 36px!important;
+  margin-bottom:30px!important;border-radius:16px!important;
+  box-shadow:0 18px 48px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.08);
+}
+.admin-hero-strip h2{font-size:clamp(1.55rem,2.5vw,2.2rem)!important;line-height:1.18!important;letter-spacing:-.035em;margin:12px 0 9px!important}
+.admin-hero-strip p{line-height:1.6!important;max-width:490px}
+.admin-section-title{margin:0 0 15px!important}
+.admin-section-title h2{font-size:1.12rem!important;letter-spacing:-.02em}
+.admin-summary{gap:17px!important;margin-bottom:24px!important}
+.admin-summary article{
+  min-height:150px;padding:22px 23px!important;border-radius:14px!important;
+  gap:10px!important;box-shadow:0 14px 35px rgba(0,0,0,.17);
+  transition:transform .2s,border-color .2s,box-shadow .2s;
+}
+.admin-summary article:hover{transform:translateY(-3px);border-color:#e5b84b88}
+.admin-summary article:before{width:4px!important}
+.admin-summary span{font-size:.59rem!important;letter-spacing:1.15px}
+.admin-summary b{font-size:2.45rem!important;line-height:1.1}
+.admin-summary small{font-size:.7rem!important}
+.admin-table-card{padding:24px!important;border-radius:14px!important}
+.admin-table-heading{margin-bottom:20px!important}
+.admin-table-heading h2{font-size:1.12rem!important;letter-spacing:-.02em}
+.admin-table-heading p{font-size:.75rem!important;line-height:1.55}
+.admin-table-heading button{padding:10px 14px!important;border-radius:9px!important;transition:transform .2s,background .2s}
+.admin-table-heading button:hover{transform:translateY(-1px);background:#e5b84b25!important}
+.admin-table-wrap table{min-width:640px!important}
+.admin-table-wrap th{padding:14px 15px!important;font-size:.58rem!important;letter-spacing:1px}
+.admin-table-wrap td{padding:16px 15px!important;font-size:.77rem!important}
+.admin-table-wrap tbody tr:last-child td{border-bottom:0}
+.admin-role,.player-role{display:inline-flex;align-items:center;justify-content:center;min-width:54px;padding:6px 10px!important;border-radius:20px!important}
+.admin-privacy{margin-top:20px!important;font-size:.57rem!important;letter-spacing:1px}
+.admin-request-count{margin-left:auto;min-width:21px;height:21px;padding:0 6px;display:inline-grid;place-items:center;border-radius:20px;background:#e5b84b;color:#15100a;font-size:.62rem;font-weight:950}
+.admin-table-heading button:disabled{opacity:.55;cursor:wait}
+body.admin-mode.light-theme .admin-topline h1,body.admin-mode.light-theme .admin-section-title h2{color:#fff}
+body.admin-mode.light-theme .admin-hero-strip{box-shadow:0 18px 42px rgba(12,25,45,.1)}
+body.admin-mode.light-theme .admin-summary article:hover{border-color:#c69b35}
+body.admin-mode.light-theme .admin-table-wrap tbody tr:hover{background:#edf2f8}
+@media(max-width:1050px){
+ .admin-console{grid-template-columns:230px minmax(0,1fr)!important}
+ .admin-main{padding:32px 24px!important}
+ .admin-sidebar{padding-inline:14px!important}
+ .admin-summary{gap:12px!important}
+ .admin-summary article{padding:18px!important}
+}
+@media(max-width:850px){
+ .admin-console{grid-template-columns:minmax(0,1fr)!important}
+ .admin-sidebar{position:relative!important;top:auto!important;height:auto!important;min-height:0!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;padding:16px!important}
+ .admin-emblem,.admin-side-label,.admin-sidebar-bottom{grid-column:1/-1!important}
+ .admin-main{padding:28px 18px!important}
+ .admin-topline{align-items:flex-start!important;flex-direction:column!important;gap:15px!important}
+ .admin-summary{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .admin-summary article{min-height:130px}
+}
+@media(max-width:600px){
+ .admin-summary{grid-template-columns:1fr!important}
+ .admin-summary article{min-height:0}
+ .admin-hero-strip{min-height:180px!important;padding:24px 20px!important}
+ .admin-hero-mark{font-size:7rem!important;right:3%!important}
+ .admin-table-card{padding:18px 14px!important}
+ .admin-table-heading{align-items:flex-start!important;flex-direction:column!important}
+ .admin-table-heading button{align-self:flex-start}
+ .admin-sidebar{grid-template-columns:1fr 1fr!important}
+ .admin-sidebar>button{font-size:.7rem!important;padding:10px!important}
+}
+@media(max-width:390px){.admin-sidebar{grid-template-columns:1fr!important}.admin-main{padding-inline:13px!important}}
+/* Support ticket inbox */
+.admin-ticket-list {
+  display: grid;
+  gap: 16px;
+}
+
+.admin-ticket {
+  padding: 20px;
+  border: 1px solid #ffffff20;
+  border-radius: 12px;
+  background: rgba(5, 12, 24, .72);
+}
+
+.admin-ticket-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.admin-ticket-number {
+  color: #e5b84b;
+  font-size: .65rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.admin-ticket-head h3 {
+  color: #fff;
+  font-size: 1.05rem;
+  margin-top: 7px;
+}
+
+.admin-ticket-head > span {
+  font-size: .65rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.admin-ticket-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 14px 0;
+  color: #9aa8bb;
+  font-size: .68rem;
+}
+
+.admin-ticket-meta b {
+  color: #e5b84b;
+}
+
+.admin-ticket-description {
+  color: #d4dceb;
+  font-size: .8rem;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.admin-ticket-controls {
+  display: grid;
+  gap: 13px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid #ffffff19;
+}
+
+.admin-ticket-controls label {
+  display: grid;
+  gap: 7px;
+  color: #b8c4d6;
+  font-size: .7rem;
+  font-weight: 800;
+}
+
+.admin-ticket-controls select,
+.admin-ticket-controls textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #ffffff25;
+  border-radius: 8px;
+  background: #0c1728;
+  color: #fff;
+  font: inherit;
+  font-size: .8rem;
+}
+
+.admin-ticket-controls textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.admin-ticket-controls select:focus,
+.admin-ticket-controls textarea:focus {
+  outline: none;
+  border-color: #e5b84b;
+}
+
+.admin-ticket-save-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-ticket-save-row span {
+  color: #91a0b5;
+  font-size: .65rem;
+}
+
+.admin-ticket-save-row button {
+  border: 1px solid #e5b84b;
+  border-radius: 8px;
+  background: #e5b84b;
+  color: #15100a;
+  padding: 10px 15px;
+  font-size: .7rem;
+  font-weight: 950;
+  cursor: pointer;
+}
+
+.admin-ticket-save-row button:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+
+.admin-ticket-empty {
+  padding: 45px 15px;
+  text-align: center;
+  color: #b8c4d6;
+}
+
+.admin-ticket-empty b {
+  color: #fff;
+}
+
+.admin-ticket-empty p {
+  margin-top: 8px;
+  font-size: .75rem;
+}
+
+body.admin-mode.light-theme .admin-ticket {
+  background: rgba(250,252,255,.95);
+  border-color: #cbd5e1;
+}
+
+body.admin-mode.light-theme .admin-ticket-head h3,
+body.admin-mode.light-theme .admin-ticket-empty b {
+  color: #172033;
+}
+
+body.admin-mode.light-theme .admin-ticket-description {
+  color: #46546a;
+}
+
+body.admin-mode.light-theme .admin-ticket-meta {
+  color: #64748b;
+}
+
+body.admin-mode.light-theme .admin-ticket-controls label {
+  color: #46546a;
+}
+
+body.admin-mode.light-theme .admin-ticket-controls select,
+body.admin-mode.light-theme .admin-ticket-controls textarea {
+  background: #fff;
+  color: #172033;
+  border-color: #cbd5e1;
+}
+
+@media(max-width:600px) {
+  .admin-ticket {
+    padding: 15px;
+  }
+
+  .admin-ticket-head {
+    flex-direction: column;
+  }
+
+  .admin-ticket-save-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

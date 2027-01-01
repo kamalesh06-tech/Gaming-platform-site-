@@ -1,0 +1,71 @@
+.home-page{width:min(1280px,calc(100% - 48px));margin:0 auto;padding:clamp(38px,6vw,82px) 0 88px;color:var(--theme-text)}
+.home-hero{min-height:540px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:clamp(28px,5vw,76px)}
+.home-kicker{display:inline-flex;align-items:center;gap:9px;color:var(--theme-text-muted);font-size:.68rem;font-weight:900;letter-spacing:2px}.home-kicker i{width:8px;height:8px;border-radius:50%;background:#ff633d;box-shadow:0 0 15px #ff633d}
+.home-hero h1{font-size:clamp(3.5rem,7.5vw,7.3rem);line-height:.88;letter-spacing:-.065em;font-weight:1000;margin:28px 0 24px}.home-hero h1 em,.home-section-heading h2 em,.home-cta h2 em{font-style:normal;color:#ff633d}
+.home-lead{max-width:510px;color:var(--theme-text-muted);font-size:1.02rem;line-height:1.8}.home-lead strong{color:var(--theme-text)}
+.home-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.home-primary,.home-secondary{border-radius:9px;padding:15px 20px;font:inherit;font-size:.82rem;font-weight:900;cursor:pointer;transition:transform .2s,background .2s}.home-primary{border:1px solid #ff633d;background:#ff633d;color:#17100e;box-shadow:0 10px 28px #ff633d30}.home-primary:hover,.home-secondary:hover{transform:translateY(-2px)}.home-primary span{margin-left:18px}.home-secondary{border:1px solid var(--theme-border);background:var(--theme-card-bg);color:var(--theme-text)}
+.home-proof{display:flex;gap:clamp(14px,2.5vw,34px);flex-wrap:wrap;margin-top:55px;padding-top:20px;border-top:1px solid var(--theme-border)}.home-proof span{font-size:.58rem;letter-spacing:1.2px;color:var(--theme-text-muted);font-weight:850}.home-proof b{color:#ff633d;margin-right:6px}
+.home-hero-art{height:500px;position:relative;overflow:hidden;border:1px solid var(--theme-border);border-radius:22px;background:radial-gradient(ellipse at 65% 40%,#ff633d40,transparent 35%),linear-gradient(145deg,#1c2638,#090d16 72%);box-shadow:0 24px 80px #0003}.home-art-grid{position:absolute;inset:0;background-image:linear-gradient(#ffffff0b 1px,transparent 1px),linear-gradient(90deg,#ffffff0b 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,#000,transparent)}.home-art-ring{position:absolute;border:1px solid #ff633d55;transform:rotate(-28deg);border-radius:35%}.ring-one{width:420px;height:520px;right:-80px;top:-80px}.ring-two{width:320px;height:420px;right:-30px;top:-30px;border-color:#ffffff22}.home-art-panel{position:absolute;left:12%;top:15%;color:#f8f9fc}.home-art-panel>span,.home-art-panel small{font-size:.62rem;letter-spacing:2px;color:#aab6c8;font-weight:900}.home-art-panel strong{display:block;font-size:clamp(4rem,7vw,6.5rem);line-height:.8;letter-spacing:-.07em;margin:28px 0}.home-art-panel strong i{font-style:normal;color:#ff633d}.home-art-chip{position:absolute;bottom:32px;left:28px;border:1px solid #ffffff30;border-radius:30px;padding:10px 14px;color:#d7e1ee;font-size:.6rem;letter-spacing:1.3px}.home-art-chip:first-letter{color:#57d89b}.home-art-index{position:absolute;right:25px;bottom:35px;color:#ff9a80;font-weight:900;font-size:.65rem;letter-spacing:2px}
+.home-section{padding:95px 0 70px}.home-section-heading{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:28px}.home-section-heading h2{font-size:clamp(2rem,4vw,3.6rem);letter-spacing:-.05em;margin-top:12px}.home-section-heading>p{max-width:380px;color:var(--theme-text-muted);line-height:1.7;font-size:.9rem}.home-feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.home-feature{min-height:245px;padding:25px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--theme-border);border-radius:15px;background:var(--theme-card-bg);transition:transform .2s,border-color .2s}.home-feature:hover{transform:translateY(-4px);border-color:#ff633d80}.feature-number{color:#ff633d;font-size:.72rem;font-weight:950;letter-spacing:2px}.home-feature h3{font-size:1.35rem;margin-bottom:9px}.home-feature p{color:var(--theme-text-muted);font-size:.85rem;line-height:1.65}.home-feature button{align-self:flex-start;border:0;background:none;color:#ff633d;font:inherit;font-size:.76rem;font-weight:900;cursor:pointer;padding:10px 0}.home-feature button span{margin-left:12px}
+.home-cta{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:clamp(25px,5vw,55px);border-radius:18px;background:linear-gradient(110deg,#171e2c,#111722 70%,#2a1715);border:1px solid #ffffff18;color:#fff}.home-cta h2{font-size:clamp(2.3rem,5vw,4.3rem);line-height:.95;letter-spacing:-.05em;margin-top:15px}
+@media(max-width:900px){.home-hero{grid-template-columns:1fr}.home-hero-art{height:420px}.home-proof{margin-top:35px}.home-feature-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.home-page{width:calc(100% - 32px);padding-top:35px}.home-hero{min-height:unset}.home-hero h1{font-size:clamp(3.1rem,16vw,5rem)}.home-hero-art{height:340px}.home-art-panel{left:9%;top:20%}.home-art-panel strong{font-size:4.2rem}.home-section{padding:65px 0 45px}.home-section-heading{display:block}.home-section-heading>p{margin-top:15px}.home-feature-grid{grid-template-columns:1fr}.home-feature{min-height:200px}.home-cta{align-items:flex-start;flex-direction:column}}
+
+
+/* AVENGERS COMMAND-CENTRE THEME — actual signed-in Home page */
+.home-page{position:relative;isolation:isolate}
+.home-page:before{content:"";position:absolute;z-index:-1;inset:18px -24px 30px;border:1px solid rgba(229,184,75,.24);border-radius:22px;background:linear-gradient(115deg,rgba(4,10,20,.88),rgba(7,15,28,.72)),url("https://wallpapers.com/images/hd/2560-x-1080-marvel-luuk699edpyc1wt9.jpg") center/cover fixed;pointer-events:none}
+.home-page .home-kicker{color:#d5deeb}
+.home-page .home-hero h1{color:#fff}
+.home-page .home-hero h1 em,.home-page .home-section-heading h2 em,.home-page .home-cta h2 em{color:#e5b84b}
+.home-page .home-lead,.home-page .home-section-heading>p,.home-page .home-feature p{color:#c1ccdc}
+.home-page .home-lead strong{color:#fff}
+.home-page .home-primary{background:#e5b84b;border-color:#e5b84b;color:#15100a;box-shadow:0 10px 28px #e5b84b30}
+.home-page .home-secondary{background:rgba(8,15,27,.85);border-color:#e5b84b66;color:#fff}
+.home-page .home-proof{border-color:#e5b84b55}
+.home-page .home-proof span{color:#c1ccdc}
+.home-page .home-proof b,.home-page .home-feature button{color:#f0c65c}
+.home-page .home-hero-art{border-color:#e5b84b66;background:linear-gradient(145deg,rgba(11,20,36,.72),rgba(5,9,17,.92)),url("https://wallpapers.com/images/hd/2560-x-1080-marvel-luuk699edpyc1wt9.jpg") center/cover;box-shadow:0 24px 80px #0006}
+.home-page .home-art-ring{border-color:#e5b84b77}
+.home-page .home-art-panel strong i{color:#e5b84b}
+.home-page .home-feature{background:rgba(8,15,27,.88);border-color:#ffffff2b;backdrop-filter:blur(13px)}
+.home-page .home-feature:hover{border-color:#e5b84b}
+.home-page .home-feature h3{color:#fff}
+.home-page .home-cta{background:linear-gradient(110deg,rgba(11,20,36,.96),rgba(18,27,43,.9)),url("https://wallpapers.com/images/hd/2560-x-1080-marvel-luuk699edpyc1wt9.jpg") center/cover;border-color:#e5b84b66}
+body.light-theme .home-page:before{background:linear-gradient(115deg,rgba(241,246,253,.9),rgba(255,255,255,.78)),url("https://wallpapers.com/images/hd/2560-x-1080-marvel-luuk699edpyc1wt9.jpg") center/cover fixed;border-color:#c69b35}
+body.light-theme .home-page .home-kicker{color:#586579}
+body.light-theme .home-page .home-hero h1,body.light-theme .home-page .home-section-heading h2{color:#172033}
+body.light-theme .home-page .home-hero h1 em,body.light-theme .home-page .home-section-heading h2 em{color:#946b12}
+body.light-theme .home-page .home-lead,body.light-theme .home-page .home-section-heading>p{color:#46546a}
+body.light-theme .home-page .home-lead strong{color:#172033}
+body.light-theme .home-page .home-proof{border-color:#c69b35}
+body.light-theme .home-page .home-proof span{color:#46546a}
+body.light-theme .home-page .home-proof b,body.light-theme .home-page .home-feature button{color:#946b12}
+body.light-theme .home-page .home-feature{background:rgba(250,252,255,.94);border-color:#cbd5e1;box-shadow:0 12px 30px rgba(12,25,45,.12)}
+body.light-theme .home-page .home-feature h3{color:#172033}
+body.light-theme .home-page .home-feature p{color:#46546a}
+body.light-theme .home-page .home-secondary{background:#fff;color:#172033;border-color:#c69b35}
+body.light-theme .home-page .home-cta{background:linear-gradient(110deg,rgba(12,20,35,.92),rgba(5,9,17,.9)),url("https://wallpapers.com/images/hd/2560-x-1080-marvel-luuk699edpyc1wt9.jpg") center/cover}
+@media(max-width:600px){.home-page:before{inset:8px -10px 18px}.home-page .home-hero{padding:12px 8px}.home-page .home-section,.home-page .home-cta{margin-left:4px;margin-right:4px}}
+
+
+/* FULL AVENGERS HOME VISUAL PASS */
+.home-page .home-hero-copy{position:relative;padding:30px 26px;border:1px solid rgba(229,184,75,.32)!important;border-radius:18px;background:linear-gradient(135deg,rgba(5,12,24,.88),rgba(12,22,39,.72))!important;box-shadow:0 18px 55px rgba(0,0,0,.28);backdrop-filter:blur(12px)}
+.home-page .home-hero h1{ text-shadow:0 5px 30px #0008}
+.home-page .home-hero h1 em,.home-page .home-section-heading h2 em{color:#e5b84b!important;text-shadow:0 0 24px #e5b84b35}
+.home-page .home-primary{background:linear-gradient(135deg,#f5d477,#c9952e)!important;border:1px solid #f8df9b!important;color:#17120a!important;box-shadow:0 8px 24px #d4a63c45!important}
+.home-page .home-secondary{background:rgba(12,23,40,.94)!important;border:1px solid #d5aa4d!important;color:#f8f3e6!important}
+.home-page .home-feature{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(12,23,40,.96),rgba(5,11,21,.94))!important;border:1px solid rgba(229,184,75,.35)!important;box-shadow:0 15px 38px #0005!important}
+.home-page .home-feature:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#e5b84b,transparent 80%)}
+.home-page .home-feature h3{color:#fff!important}
+.home-page .home-feature p{color:#c6d0df!important}
+.home-page .home-feature button{color:#f2c75d!important}
+.home-page .home-cta{border:1px solid #e5b84b!important;box-shadow:0 18px 50px #0005}
+body.light-theme .home-page .home-hero-copy{background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(237,243,251,.94))!important;border-color:#c69b35!important;box-shadow:0 15px 38px rgba(20,35,55,.12)}
+body.light-theme .home-page .home-hero h1{color:#172033!important;text-shadow:none}
+body.light-theme .home-page .home-hero h1 em,body.light-theme .home-page .home-section-heading h2 em{color:#946b12!important}
+body.light-theme .home-page .home-primary{background:linear-gradient(135deg,#f5d477,#c9952e)!important;color:#17120a!important}
+body.light-theme .home-page .home-secondary{background:#fff!important;color:#172033!important;border-color:#c69b35!important}
+body.light-theme .home-page .home-feature{background:linear-gradient(145deg,#fff,#edf2f9)!important;border-color:#c69b35!important;box-shadow:0 15px 35px rgba(20,35,55,.12)!important}
+body.light-theme .home-page .home-feature h3{color:#172033!important}
+body.light-theme .home-page .home-feature p{color:#46546a!important}
