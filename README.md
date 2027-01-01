@@ -4,7 +4,7 @@ PORKALAM is a full-stack gaming community platform designed to connect players, 
 
 ## 🌐 Live Demo
 
-[**Visit PORKALAM – Live on Vercel**](https://gaming-platform-site.vercel.app/)
+[**Visit PORKALAM – Live**](https://gaming-platform-site.vercel.app/)
 
 ## ✨ Key Features
 
